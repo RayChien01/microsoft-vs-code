@@ -21,7 +21,7 @@ class Input
     {
         keys = SDL_GetKeyboardState(nullptr);
     }
-    void press_any_kay(bool &is_running, bool &quit)
+    void press_any_key(bool &is_running, bool &quit)
     {
         while(SDL_PollEvent(&event))
         {
@@ -39,18 +39,74 @@ class Input
     }
     void type(bool &is_running, bool &quit, std::vector<std::string> &code, int &x, int &y, int &line)
     {
+        static const int max_line = 25;
         while (SDL_PollEvent(&event))
         {
             switch (event.type)
             {
                 case SDL_EVENT_KEY_DOWN:
-                    if('a' <=  event.key.key && event.key.key <= 'z')
+                    if('0' <= event.key.key && event.key.key <= '9' || ('a' <=  event.key.key && event.key.key <= 'z') || event.key.key == ';' || event.key.key == SDLK_SPACE)
                     {
-                        if(x > code[y].size()) x = code[y].size();
                         code[y].insert(x, 1, static_cast<char>(event.key.key));
                         x++;
                         std::cout << (char)event.key.key << " key down" << '\n';
                     }
+                    else if(event.key.key == SDLK_RETURN)
+                    {
+                        code.insert(code.begin() + y + 1, "");
+                        y++;
+                        x = 0;
+                    }
+                    else if(event.key.key == SDLK_BACKSPACE)
+                    {
+                        if(x == 0)
+                        {
+                            if(y != 0)
+                            {
+                                x = code[y - 1].length();
+                                code[y - 1] += code[y];
+                                code.erase(code.begin() + y);
+                                y--;
+                            }
+                        }
+                        else
+                        {
+                            code[y].erase(x - 1, 1);
+                            x--;
+                        }
+                    }
+                    else if(event.key.key == SDLK_DELETE)
+                    {
+                        if(x != code[y].length())
+                        {
+                            code[y].erase(x, 1);
+                        }
+                    }
+                    else if(event.key.key == SDLK_RIGHT)
+                    {
+                        x++;
+                        if(x > code[y].length()) x = code[y].length();
+                    }
+                    else if(event.key.key == SDLK_LEFT)
+                    {
+                        x--;
+                        if(x < 0) x = 0;
+                    }
+                    else if(event.key.key == SDLK_UP)
+                    {
+                        y--;
+                        if(y < 0) y = 0;
+                        if(x > code[y].length()) x = code[y].length();
+                    }
+                    else if(event.key.key == SDLK_DOWN)
+                    {
+                        y++;
+                        if(y > code.size() - 1) y = code.size() - 1;
+                        if(x > code[y].length()) x = code[y].length();
+                    }
+
+                    if(y < line) line = y;
+                    if(y >= line + max_line){line = y - max_line + 1;}
                     break;
                 case SDL_EVENT_QUIT:
                     quit = true;

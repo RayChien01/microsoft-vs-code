@@ -14,6 +14,12 @@ class Render
         SDL_Renderer* renderer;
         SDL_Texture* start_img;
         int window_w = 800, window_h = 600;
+        std::string format(int num)
+        {
+            char buf[16];
+            std::snprintf(buf, sizeof(buf), "%02d", num);
+            return std::string(buf);
+        }
 
     public:
         Render(SDL_Window* w):window(w)
@@ -41,17 +47,39 @@ class Render
             SDL_RenderPresent(renderer);
             return;
         }
-        void ide(const std::vector<std::string>& code, int x, int y, int line)
+        void ide(const std::vector<std::string>& code, int x, int y, int &line)
         {
+            static const int max_line = 25;
             SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
             SDL_RenderClear(renderer);
             SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
             SDL_SetRenderScale(renderer, 2.0f, 2.0f);
 
-            for(int i = 0; i < 15 && line + i < code.size(); i++)
+            for(int i = 0; i < max_line && line + i < code.size(); i++)
             {
-                SDL_RenderDebugText(renderer, 10.0f, (i + 1) * 10.0f, code[line + i].c_str());
+                SDL_RenderDebugText(renderer, 0.0f, (i + 1) * 10.0f, format(line + i).c_str());
+                SDL_RenderDebugText(renderer, 20.0f, (i + 1) * 10.0f, code[line + i].c_str());
             }
+
+            float cursor_x = 20.0f + x * 8.0f;
+            float cursor_y = (y - line + 1) * 10.0f;
+
+            if(y - line < max_line)
+            {
+                SDL_FRect block = { cursor_x, cursor_y, 8.0f, 8.0f };
+                SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+                SDL_RenderFillRect(renderer, &block);
+                if(x < code[y].length())
+                {
+                    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+                    char ch[2] = { code[y][x], '\0' };
+                        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+                        SDL_RenderDebugText(renderer, cursor_x, cursor_y, ch);
+                }
+            }
+
+
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
             SDL_RenderPresent(renderer);
         }
 };

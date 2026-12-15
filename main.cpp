@@ -53,7 +53,7 @@ int main()
 
     while (running)
     {
-        input.press_any_kay(running, quit);
+        input.press_any_key(running, quit);
         render.start_screen();
 
         ticker.delay();
@@ -62,7 +62,7 @@ int main()
     }
 
     running = true;
-    std::vector<std::string> code(15, "");
+    std::vector<std::string> code(1, "");
     int line = 0, max_line = 0;
     int x = 0; int y = 0;
     while (running) {
