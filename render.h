@@ -17,7 +17,7 @@ class Render
         std::string format(int num)
         {
             char buf[16];
-            std::snprintf(buf, sizeof(buf), "%02d", num);
+            std::snprintf(buf, sizeof(buf), "%03d", num);
             return std::string(buf);
         }
 
@@ -58,10 +58,10 @@ class Render
             for(int i = 0; i < max_line && line + i < code.size(); i++)
             {
                 SDL_RenderDebugText(renderer, 0.0f, (i + 1) * 10.0f, format(line + i).c_str());
-                SDL_RenderDebugText(renderer, 20.0f, (i + 1) * 10.0f, code[line + i].c_str());
+                SDL_RenderDebugText(renderer, 28.0f, (i + 1) * 10.0f, code[line + i].c_str());
             }
 
-            float cursor_x = 20.0f + x * 8.0f;
+            float cursor_x = 28.0f + x * 8.0f;
             float cursor_y = (y - line + 1) * 10.0f;
 
             if(y - line < max_line)
