@@ -1,6 +1,9 @@
 #pragma once
 
 #include <iostream>
+#include <string>
+#include <vector>
+
 #include <SDL3/SDL.h>
 
 
@@ -18,23 +21,43 @@ class Input
     {
         keys = SDL_GetKeyboardState(nullptr);
     }
-    void press_any_kay(bool &is_running)
+    void press_any_kay(bool &is_running, bool &quit)
     {
         while(SDL_PollEvent(&event))
         {
-            mouse = SDL_GetMouseState(&mouse_x, &mouse_y);
             switch(event.type)
             {
                 case SDL_EVENT_KEY_DOWN:
                     std::cout << (char)event.key.key << " key down" << '\n';
-                case SDL_EVENT_QUIT:
                     is_running = false;
                     break;
-                case SDL_EVENT_MOUSE_BUTTON_DOWN:
-                    std::cout << "mousedown at " << mouse_x << ", " << mouse_y << '\n' ;
+                case SDL_EVENT_QUIT:
+                    quit = true;
                     break;
             }
-        }  
+        }
+    }
+    void type(bool &is_running, bool &quit, std::vector<std::string> &code, int &x, int &y, int &line)
+    {
+        while (SDL_PollEvent(&event))
+        {
+            switch (event.type)
+            {
+                case SDL_EVENT_KEY_DOWN:
+                    if('a' <=  event.key.key && event.key.key <= 'z')
+                    {
+                        if(x > code[y].size()) x = code[y].size();
+                        code[y].insert(x, 1, static_cast<char>(event.key.key));
+                        x++;
+                        std::cout << (char)event.key.key << " key down" << '\n';
+                    }
+                    break;
+                case SDL_EVENT_QUIT:
+                    quit = true;
+                    break;
+            }
+        }
+        return;
     }
     bool update(bool &is_running)
     {
