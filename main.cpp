@@ -40,8 +40,6 @@ int main()
 
 
     Render render(window);
-    render.start_screen();
-
     Input input(window);
 
     Ticker ticker(60);
@@ -50,6 +48,7 @@ int main()
 
     bool running = true;
     bool quit = false;
+    bool dummy;
 
     while (running)
     {
@@ -61,18 +60,42 @@ int main()
         if(quit) Quit();
     }
 
-    running = true;
-    std::vector<std::string> code(1, "");
-    int line = 0, max_line = 0;
-    int x = 0; int y = 0;
-    while (running) {
-        input.type(running, quit, code, x, y, line);
-        render.ide(code, x, y, line);
-        ticker.delay();
-        if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
-        if(quit) Quit();
-    }
+    for(int level = 0; level < 10; level++)
+    {
 
+        running = true;
+        Uint64 time = SDL_GetTicks();
+        while (running && SDL_GetTicks() - time < 1500)
+        {
+            input.press_any_key(dummy, quit);
+            render.level_start(level);
+
+            ticker.delay();
+            if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
+            if(quit) Quit();
+        }
+
+        running = true;
+        std::vector<std::string> code(1, "");
+        int line = 0, max_line = 0;
+        int x = 0; int y = 0;
+        while (running) {
+            input.type(running, quit, code, x, y, line);
+            render.ide(code, x, y, line);
+            ticker.delay();
+            if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
+            if(quit) Quit();
+        }
+
+        //running = true;
+        while (running) {
+            input.press_any_key(dummy, quit);
+            render.fight();
+            ticker.delay();
+            if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
+            if(quit) Quit();
+        }
+    }
 
     Quit();
 

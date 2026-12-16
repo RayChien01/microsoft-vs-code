@@ -45,66 +45,78 @@ class Input
             switch (event.type)
             {
                 case SDL_EVENT_KEY_DOWN:
-                    if('0' <= event.key.key && event.key.key <= '9' || ('a' <=  event.key.key && event.key.key <= 'z') || event.key.key == ';' || event.key.key == SDLK_SPACE)
+                    if (event.key.mod & SDL_KMOD_CTRL)
                     {
-                        code[y].insert(x, 1, static_cast<char>(event.key.key));
-                        x++;
-                        std::cout << (char)event.key.key << " key down" << '\n';
+                        if(event.key.key == 'x') is_running = false;
                     }
-                    else if(event.key.key == SDLK_RETURN)
+                    else
                     {
-                        code.insert(code.begin() + y + 1, "");
-                        y++;
-                        x = 0;
-                    }
-                    else if(event.key.key == SDLK_BACKSPACE)
-                    {
-                        if(x == 0)
+                        if('0' <= event.key.key && event.key.key <= '9' || ('a' <=  event.key.key && event.key.key <= 'z') || event.key.key == ';' || event.key.key == SDLK_SPACE)
                         {
-                            if(y != 0)
+                            code[y].insert(x, 1, static_cast<char>(event.key.key));
+                            x++;
+                            std::cout << (char)event.key.key << " key down" << '\n';
+                        }
+                        else if(event.key.key == SDLK_RETURN)
+                        {
+                                code.insert(code.begin() + y + 1, code[y].substr(x));
+                                code[y].erase(x);
+                                y++;
+                                x = 0;
+                        }
+                        else if(event.key.key == SDLK_BACKSPACE)
+                        {
+                            if(x == 0)
                             {
-                                x = code[y - 1].length();
-                                code[y - 1] += code[y];
-                                code.erase(code.begin() + y);
-                                y--;
+                                if(y != 0)
+                                {
+                                    x = code[y - 1].length();
+                                    code[y - 1] += code[y];
+                                    code.erase(code.begin() + y);
+                                    y--;
+                                }
+                            }
+                            else
+                            {
+                                code[y].erase(x - 1, 1);
+                                x--;
                             }
                         }
-                        else
+                        else if(event.key.key == SDLK_DELETE)
                         {
-                            code[y].erase(x - 1, 1);
+                            if(x != code[y].length())
+                            {
+                                code[y].erase(x, 1);
+                            }
+                            else if(x == code[y].length() && y != code.size() - 1)
+                            {
+                                code[y] += code[y + 1];
+                                code.erase(code.begin() + y + 1);
+                            }
+                        }
+                        else if(event.key.key == SDLK_RIGHT)
+                        {
+                            x++;
+                            if(x > code[y].length()) x = code[y].length();
+                        }
+                        else if(event.key.key == SDLK_LEFT)
+                        {
                             x--;
+                            if(x < 0) x = 0;
                         }
-                    }
-                    else if(event.key.key == SDLK_DELETE)
-                    {
-                        if(x != code[y].length())
+                        else if(event.key.key == SDLK_UP)
                         {
-                            code[y].erase(x, 1);
+                            y--;
+                            if(y < 0) y = 0;
+                            if(x > code[y].length()) x = code[y].length();
+                        }
+                        else if(event.key.key == SDLK_DOWN)
+                        {
+                            y++;
+                            if(y > code.size() - 1) y = code.size() - 1;
+                            if(x > code[y].length()) x = code[y].length();
                         }
                     }
-                    else if(event.key.key == SDLK_RIGHT)
-                    {
-                        x++;
-                        if(x > code[y].length()) x = code[y].length();
-                    }
-                    else if(event.key.key == SDLK_LEFT)
-                    {
-                        x--;
-                        if(x < 0) x = 0;
-                    }
-                    else if(event.key.key == SDLK_UP)
-                    {
-                        y--;
-                        if(y < 0) y = 0;
-                        if(x > code[y].length()) x = code[y].length();
-                    }
-                    else if(event.key.key == SDLK_DOWN)
-                    {
-                        y++;
-                        if(y > code.size() - 1) y = code.size() - 1;
-                        if(x > code[y].length()) x = code[y].length();
-                    }
-
                     if(y < line) line = y;
                     if(y >= line + max_line){line = y - max_line + 1;}
                     break;
