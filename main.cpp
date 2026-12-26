@@ -10,9 +10,12 @@
 #include "input.h"
 #include "timer.h"
 #include "render.h"
-
-//compile command g++ -std=c++20 *.cpp -o main -lSDL3 -lSDL3_image
-
+#include "enemy.h"
+#include "tower.h"
+#include "bullet.h"
+#include "fight.h"
+//compile command g++ -std=c++20 *.cpp -o main -lSDL3
+//-lSDL3_image
 bool Init()
 {
     SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO);
@@ -48,6 +51,7 @@ int main()
 
     bool running = true;
     bool quit = false;
+    bool success = false;
     bool dummy;
 
     while (running)
@@ -87,10 +91,14 @@ int main()
             if(quit) Quit();
         }
 
-        //running = true;
+        running = true;
+        Enemy* enemies[4][800] = {};
+        Tower* towers[4][800] = {};
+        Bullet* bullets[4][800] = {};
         while (running) {
             input.press_any_key(dummy, quit);
-            render.fight();
+            render.fight(enemies, towers, bullets);
+            fightUpdate(enemies, towers, bullets, running, success, level);
             ticker.delay();
             if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
             if(quit) Quit();

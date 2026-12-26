@@ -5,8 +5,9 @@
 #include <vector>
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
-#include "ticker.h"
 #include "enemy.h"
+#include "tower.h"
+#include "bullet.h"
 
 class Render
 {
@@ -116,12 +117,51 @@ class Render
             SDL_RenderPresent(renderer);
         }
 
-        void fight()
+        void fight(Enemy* enemies[][800], Tower* towers[][800], Bullet* bullets[][800])
         {
             SDL_SetRenderScale(renderer, 1.0f, 1.0f);
             SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
             SDL_RenderClear(renderer);
-            SDL_RenderPresent(renderer);
+            SDL_FRect frect;
+            for(int i = 0; i < 4; i++)
+            {
+                for(int j = 0; j < 800; j++)
+                {
+                    if(enemies[i][j] == nullptr)
+                        continue;
+                    switch (enemies[i][j]->get_type())
+                    {
+                        case EnemyType::Windows:
+                            switch (enemies[i][j]->get_stage())
+                            {
+                                case 0:
+                                    SDL_SetRenderDrawColor(renderer, 242, 80, 34, 255);
+                                    frect = {(float)enemies[i][j]->get_x(), (float)((i + 1) * window_h)/4.0f - 42.0f, 20.0f, 20.0f};
+                                    SDL_RenderFillRect(renderer, &frect);
+                                case 1:
+                                    SDL_SetRenderDrawColor(renderer, 0, 164, 239, 255);
+                                    frect = {(float)enemies[i][j]->get_x(), (float)((i + 1) * window_h)/4.0f - 20.0f, 20.0f, 20.0f};
+                                    SDL_RenderFillRect(renderer, &frect);
+                                case 2:
+                                    SDL_SetRenderDrawColor(renderer, 127, 186, 0, 255);
+                                    frect = {(float)enemies[i][j]->get_x() + 22.0f, (float)((i + 1) * window_h)/4.0f - 42.0f, 20.0f, 20.0f};
+                                    SDL_RenderFillRect(renderer, &frect);
+                                case 3:
+                                    SDL_SetRenderDrawColor(renderer, 255, 185, 0, 255);
+                                    frect = {(float)enemies[i][j]->get_x() + 22.0f, (float)((i + 1) * window_h)/4.0f - 20.0f, 20.0f, 20.0f};
+                                    SDL_RenderFillRect(renderer, &frect);
+                                    break;
+                            }
+                            j += enemies[i][j]->get_width() - 1;
+                            break;
+                        case EnemyType::Word:
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
 
+            SDL_RenderPresent(renderer);
         }
 };

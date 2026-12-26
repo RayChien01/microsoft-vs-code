@@ -12,6 +12,7 @@ struct Note
                    octave == other.octave &&
                    pitch == other.pitch;
         }
+    bool start = false;
 };
 
 const static Note notes1[] = {
@@ -23,13 +24,18 @@ const static Note notes1[] = {
     {0,1,'g'},{0,1,'g'},{0,1,'g'},{0,1,'g'},{-1,1,'a'},{-1,1,'a'},
     {0,1,'g'},{0,1,'g'},{0,1,'g'},{0,1,'g'},{0,1,'g'},{0,1,'g'},
     {0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},
-    {0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},
+    {0,1,'f', true},{0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},
     {0,1,'d'},{0,1,'d'},{0,1,'d'},{0,1,'d'},{0,1,'c'},{0,1,'c'},
     {0,0,'b'},{0,0,'b'},{0,0,'b'},{0,0,'b'},{0,0,'b'},{0,0,'b'},
     {0,0,'\0'},{0,0,'\0'},{0,0,'g'},{0,0,'g'},{0,0,'b'},{0,0,'b'},
     {0,1,'d'},{0,1,'d'},{0,0,'b'},{0,0,'b'},{0,1,'d'},{0,1,'d'},
     {0,1,'f'},{0,1,'f'},{0,1,'g'},{0,1,'g'},{-1,1,'a'},{-1,1,'a'},
-    {-1,1,'g'},{-1,1,'g'},{-1,1,'g'},{-1,1,'g'},{-1,1,'g'},{-1,1,'g'}
+    {-1,1,'g'},{-1,1,'g'},{-1,1,'g'},{-1,1,'g'},{-1,1,'g'},{-1,1,'g'},
+    {0,1,'g'},{0,1,'g'},{0,1,'g'},{0,1,'g'},{0,1,'g'},{0,1,'g'},
+    {-1,2,'e'},{-1,2,'e'},{-1,2,'e'},{-1,2,'e'},{-1,2,'e'},{-1,2,'e'},
+    {0,2,'d'},{0,2,'d'},{0,2,'d'},{0,2,'d'},{0,2,'c'},{0,2,'c'},
+    {-1,1,'b'},{-1,1,'b'},{-1,1,'b'},{-1,1,'b'},{-1,1,'a'},{-1,1,'a'},
+    {0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},{0,1,'f'},
 };
 
 const static int rate = 9000;
@@ -79,11 +85,11 @@ void SDLCALL Audio1(void *userdata, SDL_AudioStream *astream, int additional_amo
             phase = current_sine_sample * freq / (float)rate;
 
 
-            if (!(notes1[(index1 + max_index - 1) % max_index] == notes1[index1]) && current_sine_sample % 1500 < 300)
+            if ((!(notes1[(index1 + max_index - 1) % max_index] == notes1[index1]) || notes1[index1].start) && current_sine_sample % 1500 < 300)
             {
                 samples[i] = ((current_sine_sample % 1500) / 300.0f) * SDL_sinf(phase * 2 * SDL_PI_F);
             }
-            else if (notes1[(index1 + 1) % max_index] == notes1[index1] || current_sine_sample % 1500 < 1200)
+            else if ((notes1[(index1 + 1) % max_index] == notes1[index1] && !notes1[(index1 + 1) % max_index].start) || current_sine_sample % 1500 < 1200)
             {
                 samples[i] = SDL_sinf(phase * 2 * SDL_PI_F);
             }
@@ -96,8 +102,10 @@ void SDLCALL Audio1(void *userdata, SDL_AudioStream *astream, int additional_amo
 
         /* wrapping around to avoid floating-point errors */
 
-        sec += current_sine_sample / rate;
-        current_sine_sample %= rate;
+        //sec += current_sine_sample / rate;
+        //current_sine_sample %= rate;
+
+        phase = SDL_fmod((double)current_sine_sample * freq / rate, 1.0);
 
         /* feed the new data to the stream. It will queue at the end, and trickle out as the hardware needs more data. */
         SDL_PutAudioStreamData(astream, samples, total * sizeof (float));
