@@ -53,9 +53,14 @@ class Input
                     {
                         if('0' <= event.key.key && event.key.key <= '9' || ('a' <=  event.key.key && event.key.key <= 'z') || event.key.key == ';' || event.key.key == SDLK_SPACE)
                         {
-                            code[y].insert(x, 1, static_cast<char>(event.key.key));
+                            char c = static_cast<char>(event.key.key);
+                            bool shift = event.key.mod & SDL_KMOD_SHIFT;
+                            bool caps = event.key.mod & SDL_KMOD_CAPS;
+                            if('a' <= c && c <= 'z' && shift != caps) c = c - 'a' + 'A';
+
+                            code[y].insert(x, 1, c);
                             x++;
-                            std::cout << (char)event.key.key << " key down" << '\n';
+                            std::cout << c << " key down" << '\n';
                         }
                         else if(event.key.key == SDLK_RETURN)
                         {

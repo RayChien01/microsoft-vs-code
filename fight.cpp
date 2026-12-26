@@ -10,7 +10,7 @@ EnemyType EnemySchedule[10][50][4] =
 };
 
 
-void fightUpdate(Enemy* enemies[][800], Tower* towers[][800], Bullet* bullets[][800], bool &running, bool &success, int level)
+void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> bullets, bool &running, bool &success, int level)
 {
     int max_time = sizeof(EnemySchedule[level])/sizeof(EnemySchedule[level][0]);
     static int last_level = 0;
@@ -82,6 +82,7 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][800], Bullet* bullets[][
             if(enemies[i][j]->get_x() < 10)
             {
                 success = running = false;
+                last_level -= 1;//so that next time level - last level isnt 0
                 return;
             }
             else if(enemies[i][j]->get_x() != origin_x)

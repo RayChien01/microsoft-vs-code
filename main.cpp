@@ -14,6 +14,7 @@
 #include "tower.h"
 #include "bullet.h"
 #include "fight.h"
+#include "compiler.h"
 //compile command g++ -std=c++20 *.cpp -o main -lSDL3
 //-lSDL3_image
 bool Init()
@@ -79,22 +80,42 @@ int main()
             if(quit) Quit();
         }
 
-        running = true;
-        std::vector<std::string> code(1, "");
+
+        Code code;
         int line = 0, max_line = 0;
         int x = 0; int y = 0;
+
+        coding:
+        running = true;
         while (running) {
-            input.type(running, quit, code, x, y, line);
-            render.ide(code, x, y, line);
+            input.type(running, quit, code.text, x, y, line);
+            render.ide(code.text, x, y, line);
             ticker.delay();
             if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
             if(quit) Quit();
         }
+        std::string error_msg;
+        if(!code.compile(error_msg))
+        {
+            running = true;
+            while (running)
+            {
+                input.press_any_key(running, quit);
+                render.compile_error(error_msg);
+
+                ticker.delay();
+                if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
+                if(quit) Quit();
+            }
+            goto coding;
+        }
+
+
 
         running = true;
         Enemy* enemies[4][800] = {};
-        Tower* towers[4][800] = {};
-        Bullet* bullets[4][800] = {};
+        Tower* towers[4][4] = {};
+        std::vector<Bullet> bullets;
         while (running) {
             input.press_any_key(dummy, quit);
             render.fight(enemies, towers, bullets);
@@ -102,6 +123,33 @@ int main()
             ticker.delay();
             if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
             if(quit) Quit();
+        }
+
+        running = true;
+        if(success)
+        {
+            while (running)
+            {
+                input.press_any_key(running, quit);
+                render.accept();
+
+                ticker.delay();
+                if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
+                if(quit) Quit();
+            }
+        }
+        else
+        {
+            while (running)
+            {
+                input.press_any_key(running, quit);
+                render.wrongAnswer();
+
+                ticker.delay();
+                if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
+                if(quit) Quit();
+            }
+            goto coding;
         }
     }
 

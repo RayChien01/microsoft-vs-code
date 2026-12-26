@@ -1,37 +1,50 @@
 #pragma once
 
+#include <cstring>
 #include <SDL3/SDL.h>
+#include "bullet.h"
 
+enum class TowerType
+{
+    null,
+    Cin,
+    Double
+};
+
+inline TowerType getTowerType(const char* const c)
+{
+    if(std::strcmp(c, "cin") == 0) return TowerType::Cin;
+    else if(std::strcmp(c, "Double") == 0) return TowerType::Double;
+    else return TowerType::null;
+}
+
+inline int tokensNeeded(TowerType type)
+{
+    switch(type)
+    {
+        case TowerType::Cin:
+            return 30;
+        case TowerType::Double:
+        default:
+            return -1;
+    }
+}
 
 class Tower
 {
     protected:
         static int num;
         int damage;
-        int speed; // per second when x1
         int width;
-        int x;
-        int roll;
-        bool enabled;
+        int tokens;
     public:
-        Tower(int d, int s, int w, int x, int r):damage(d), speed(s), width(w), roll(r), enabled(true){}
+        Tower(int d, int w, int t):damage(d),  width(w), tokens(t){}
         virtual bool attack(){return false;}
-        bool move()
-        {
-            static Uint64 last = SDL_GetTicks();
-            x += (SDL_GetTicks() - last)/1000;
-            last = SDL_GetTicks();
-            return true;//if no obstructed
-        }
-        void update()
-        {
-            move();
-            attack();
-        }
+
 };
 
 class CinTower: public Tower
 {
     public:
-        CinTower(int roll): Tower(10, 80, 80, 800, 1){}
+        CinTower(): Tower(10, 80, tokensNeeded(TowerType::Cin)){}
 };

@@ -117,7 +117,7 @@ class Render
             SDL_RenderPresent(renderer);
         }
 
-        void fight(Enemy* enemies[][800], Tower* towers[][800], Bullet* bullets[][800])
+        void fight(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> bullets)
         {
             SDL_SetRenderScale(renderer, 1.0f, 1.0f);
             SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
@@ -163,5 +163,85 @@ class Render
             }
 
             SDL_RenderPresent(renderer);
+        }
+
+        void wrongAnswer()
+        {
+            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+            SDL_RenderClear(renderer);
+            const char* c1 = "WA";
+            SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+            SDL_SetRenderScale(renderer, 20.0f, 20.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 20.0f - (float)std::strlen(c1) * 8.0f) / 2.0f, (float)window_h * 1.0f / 4.0f / 20.0f, c1);
+
+            const char* c2 = "Wrong Answer";
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c2) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 8.0f, c2);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+
+            const char* c3 = "Press any key to continue...";
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c3) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 16.0f, c3);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            SDL_RenderPresent(renderer);
+            return;
+        }
+        void accept()
+        {
+            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+            SDL_RenderClear(renderer);
+            const char* c1 = "AC";
+            SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+            SDL_SetRenderScale(renderer, 20.0f, 20.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 20.0f - (float)std::strlen(c1) * 8.0f) / 2.0f, (float)window_h * 1.0f / 4.0f / 20.0f, c1);
+
+            const char* c2 = "Accepted";
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c2) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 8.0f, c2);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+
+            const char* c3 = "Press any key to continue...";
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c3) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 16.0f, c3);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            SDL_RenderPresent(renderer);
+            return;
+        }
+
+        void compile_error(std::string error_msg)
+        {
+
+            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+            SDL_RenderClear(renderer);
+            const char* c1 = "CE";
+            SDL_SetRenderDrawColor(renderer, 255, 255, 50, 255);
+            SDL_SetRenderScale(renderer, 20.0f, 20.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 20.0f - (float)std::strlen(c1) * 8.0f) / 2.0f, (float)window_h * 1.0f / 4.0f / 20.0f, c1);
+
+            char* cmsg = new char[error_msg.length() + 1];
+            strcpy(cmsg, error_msg.c_str());
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255);
+            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 2.0f - (float)std::strlen(cmsg) * 8.0f) / 2.0f, (float)window_h * 5.0f / 8.0f / 2.0f, cmsg);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            delete[] cmsg;
+
+            const char* c2 = "Compilation Error";
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c2) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 8.0f, c2);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+
+            const char* c3 = "Press any key to continue...";
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c3) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 16.0f, c3);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            SDL_RenderPresent(renderer);
+            return;
         }
 };
