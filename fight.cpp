@@ -2,6 +2,7 @@
 #include "enemy.h"
 #include "tower.h"
 #include "bullet.h"
+#include "compiler.h"
 
 EnemyType EnemySchedule[10][50][4] =
 {
@@ -10,18 +11,38 @@ EnemyType EnemySchedule[10][50][4] =
 };
 
 
-void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> bullets, bool &running, bool &success, int level)
+void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, bool &running, bool &success, int level, int &tokens, int &round, Code* code)
 {
     int max_time = sizeof(EnemySchedule[level])/sizeof(EnemySchedule[level][0]);
-    static int last_level = 0;
+    static int last_level = -1;
     static Uint64 last_time = SDL_GetTicks();
-    static int round = 0;
+    static int code_index;
     if(level != last_level)
     {
         last_time = SDL_GetTicks();
         round = 0;
+        tokens = 100;
         last_level = level;
+        code_index = 0;
     }
+
+    if(code_index < code->commands.size())
+    {
+        if(code->commands[code_index]->exe(enemies, towers, bullets, tokens, round))
+        {
+            code_index++;
+        }
+    }
+
+    for(int row = 0; row < 4; row++)
+    {
+        for(int column = 0; column < 4; column++)
+        {
+            if(towers[row][column] != nullptr)
+                towers[row][column]->attack(row, column, bullets);
+        }
+    }
+
     if(SDL_GetTicks() - last_time >= 1000)
     {
         last_time = SDL_GetTicks();
@@ -78,7 +99,7 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
             if(enemies[i][j] == nullptr) continue;
 
             int origin_x = enemies[i][j]->get_x();
-            enemies[i][j]->move();
+            enemies[i][j]->move(enemies, towers, i);
             if(enemies[i][j]->get_x() < 10)
             {
                 success = running = false;
@@ -96,4 +117,6 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
             j += enemies[i][j]->get_width() - 1;
         }
     }
+
+
 }

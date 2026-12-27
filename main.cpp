@@ -116,10 +116,12 @@ int main()
         Enemy* enemies[4][800] = {};
         Tower* towers[4][4] = {};
         std::vector<Bullet> bullets;
+        int round;
+        int tokens;
         while (running) {
             input.press_any_key(dummy, quit);
-            render.fight(enemies, towers, bullets);
-            fightUpdate(enemies, towers, bullets, running, success, level);
+            render.fight(enemies, towers, bullets, tokens, round);
+            fightUpdate(enemies, towers, bullets, running, success, level, tokens, round, &code);
             ticker.delay();
             if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
             if(quit) Quit();

@@ -22,7 +22,10 @@ class Render
             std::snprintf(buf, sizeof(buf), "%03d", num);
             return std::string(buf);
         }
-
+        float rowToY(int row)
+        {
+            return (float)((row + 1) * window_h * 0.5f)/4.0f;
+        }
     public:
         Render(SDL_Window* w):window(w)
         {
@@ -117,11 +120,25 @@ class Render
             SDL_RenderPresent(renderer);
         }
 
-        void fight(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> bullets)
+        void fight(Enemy* enemies[][800], Tower* towers[][4], const std::vector<Bullet>& bullets, int tokens, int round)
         {
             SDL_SetRenderScale(renderer, 1.0f, 1.0f);
             SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
             SDL_RenderClear(renderer);
+
+            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+            std::string info = "tokens: ";
+            info += std::to_string(tokens);
+            info += "    time: ";
+            info += std::to_string(round);
+
+            char* cinfo = new char[info.length() + 1];
+            std::strcpy(cinfo, info.c_str());
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(cinfo) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f, cinfo);
+            delete[] cinfo;
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+
             SDL_FRect frect;
             for(int i = 0; i < 4; i++)
             {
@@ -136,19 +153,19 @@ class Render
                             {
                                 case 0:
                                     SDL_SetRenderDrawColor(renderer, 242, 80, 34, 255);
-                                    frect = {(float)enemies[i][j]->get_x(), (float)((i + 1) * window_h)/4.0f - 42.0f, 20.0f, 20.0f};
+                                    frect = {(float)enemies[i][j]->get_x(), rowToY(i) - 21.0f, 20.0f, 20.0f};
                                     SDL_RenderFillRect(renderer, &frect);
                                 case 1:
                                     SDL_SetRenderDrawColor(renderer, 0, 164, 239, 255);
-                                    frect = {(float)enemies[i][j]->get_x(), (float)((i + 1) * window_h)/4.0f - 20.0f, 20.0f, 20.0f};
+                                    frect = {(float)enemies[i][j]->get_x(), rowToY(i) + 1.0f, 20.0f, 20.0f};
                                     SDL_RenderFillRect(renderer, &frect);
                                 case 2:
                                     SDL_SetRenderDrawColor(renderer, 127, 186, 0, 255);
-                                    frect = {(float)enemies[i][j]->get_x() + 22.0f, (float)((i + 1) * window_h)/4.0f - 42.0f, 20.0f, 20.0f};
+                                    frect = {(float)enemies[i][j]->get_x() + 22.0f, rowToY(i) - 21.0f, 20.0f, 20.0f};
                                     SDL_RenderFillRect(renderer, &frect);
                                 case 3:
                                     SDL_SetRenderDrawColor(renderer, 255, 185, 0, 255);
-                                    frect = {(float)enemies[i][j]->get_x() + 22.0f, (float)((i + 1) * window_h)/4.0f - 20.0f, 20.0f, 20.0f};
+                                    frect = {(float)enemies[i][j]->get_x() + 22.0f, rowToY(i) + 1.0f, 20.0f, 20.0f};
                                     SDL_RenderFillRect(renderer, &frect);
                                     break;
                             }
@@ -156,12 +173,50 @@ class Render
                             break;
                         case EnemyType::Word:
                             break;
+                        default: break;
+                    }
+                }
+            }
+
+            for(int i = 0; i < bullets.size(); i++)
+            {
+                char label[20];
+                switch (bullets[i].get_type())
+                {
+                    case BulletType::RightArrow:
+                        std::strcpy(label, ">>");
+                        SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255);
+                        SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+                        SDL_RenderDebugText(renderer, bullets[i].get_x() / 2.0f, rowToY(bullets[i].get_row()) / 2.0f, label);
+                        SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+                        break;
+                }
+            }
+
+            for(int i = 0; i < 4; i++)
+            {
+                for(int j = 0; j < 4; j++)
+                {
+                    if(towers[i][j] == nullptr) continue;
+
+                    char label[20];
+                    SDL_SetRenderDrawColor(renderer, 255 - towers[i][j]->get_hp_ratio() * 255, towers[i][j]->get_hp_ratio() * 255, 0, 255);
+                    switch (towers[i][j]->get_type())
+                    {
+
+                        case TowerType::Cin:
+                            std::strcpy(label, "cin");
+                            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+                            SDL_RenderDebugText(renderer, (towerCellRightEdgeX(j) - static_cast<float>(std::strlen(label)) * 16.0f) / 2.0f, rowToY(i) / 2.0f, label);
+                            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+                            break;
+                        case TowerType::Double:
+                            break;
                         default:
                             break;
                     }
                 }
             }
-
             SDL_RenderPresent(renderer);
         }
 

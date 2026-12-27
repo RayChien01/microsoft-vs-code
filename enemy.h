@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SDL3/SDL.h>
+#include "tower.h"
 
 enum class EnemyType {
     null,
@@ -42,11 +43,21 @@ class Enemy
         }
 
         virtual bool attack(){return false;}
-        bool move()
+        void move(Enemy* enemies[][800], Tower* towers[][4], int row)
         {
-            x -= speed * (SDL_GetTicks() - last)/1000.0f;
-            last = SDL_GetTicks();
-            return true;//if no obstructed
+            Uint64 now = SDL_GetTicks();
+            int dist = (int)(speed * (now - last) / 1000.0f);
+            if (dist <= 0) return;
+
+            for (int j = 1; j <= dist && x - j >= 0; j++)
+            {
+                int col = (x - j) / 100;
+                bool has_tower = (col >= 0 && col < 4 && towers[row][col] != nullptr);
+                if (enemies[row][x - j] != nullptr || has_tower)
+                    break;
+                x = x - j;
+            }
+            last += (Uint64)(dist * 1000.0f / speed);
         }
 
 };
