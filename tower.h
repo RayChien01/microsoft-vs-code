@@ -55,7 +55,7 @@ inline int towersEnableLevel(TowerType type)
         case TowerType::Cin:
             return 0;
         case TowerType::New:
-            return 1;
+            return 2;
         case TowerType::Double:
         default:
             return 1000;

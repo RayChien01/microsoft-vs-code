@@ -50,7 +50,7 @@ int main()
     Ticker ticker(60);
     FPS_Detector fps_detector;
     int fps;
-
+    bool abort = false;
     bool running = true;
     bool quit = false;
     bool success = false;
@@ -119,8 +119,9 @@ int main()
         std::vector<Bullet> bullets;
         int round;
         int tokens;
+        abort = false;
         while (running) {
-            input.press_any_key(dummy, quit);
+            input.await_abort(running, quit, abort);
             render.fight(enemies, towers, bullets, tokens, round);
             fightUpdate(enemies, towers, bullets, running, success, level, tokens, round, &code);
             ticker.delay();
@@ -129,7 +130,19 @@ int main()
         }
 
         running = true;
-        if(success)
+        if(abort)
+        {
+            while (running)
+            {
+                input.press_any_key(running, quit);
+                render.run_error();
+
+                ticker.delay();
+                if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
+                if(quit) Quit();
+            }
+        }
+        else if(success)
         {
             while (running)
             {

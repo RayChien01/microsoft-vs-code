@@ -37,6 +37,27 @@ class Input
             }
         }
     }
+    void await_abort(bool& is_running, bool& quit, bool& abort)
+    {
+        while (SDL_PollEvent(&event))
+        {
+            switch (event.type)
+            {
+                case SDL_EVENT_KEY_DOWN:
+                    if ((event.key.mod & SDL_KMOD_CTRL) &&
+                        event.key.key == SDLK_C)
+                    {
+                        is_running = false;
+                        abort = true;
+                    }
+                    break;
+
+                case SDL_EVENT_QUIT:
+                    quit = true;
+                    break;
+            }
+        }
+    }
     void type(bool &is_running, bool &quit, std::vector<std::string> &code, int &x, int &y, int &line)
     {
         static const int max_line = 25;
