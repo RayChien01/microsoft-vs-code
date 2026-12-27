@@ -4,16 +4,48 @@
 #include "bullet.h"
 #include "compiler.h"
 
-EnemyType EnemySchedule[10][50][4] =
+inline EnemyType EnemySchedule[10][50][4] = 
 {
     //level 0
-    {{EnemyType::null}, {EnemyType::Windows}, {EnemyType::Windows},}
+    {{EnemyType::Windows, EnemyType::Windows, EnemyType::Windows}},
+    //level 1
+    {{EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows},
+    {EnemyType::Windows}},
+    //level2
+    {{EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {EnemyType::Windows},
+    },
+};
+
+inline int max_time[] = 
+{
+    4,//level 0
+    4,//level 1
+    19//level 2
 };
 
 
 void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, bool &running, bool &success, int level, int &tokens, int &round, Code* code)
 {
-    int max_time = sizeof(EnemySchedule[level])/sizeof(EnemySchedule[level][0]);
+    (EnemySchedule[level][0]);
     static int last_level = -1;
     static Uint64 last_time = SDL_GetTicks();
     static int code_index;
@@ -39,14 +71,30 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
         for(int column = 0; column < 4; column++)
         {
             if(towers[row][column] != nullptr)
-                towers[row][column]->attack(row, column, bullets);
+            {
+                if(towers[row][column]->get_type() == TowerType::ComputerProgrammingAPlus)
+                {
+                    running = false;
+                    success = true;
+                    return;
+                }
+                towers[row][column]->attack(row, column, bullets, tokens);
+            }
         }
+    }
+
+    for(size_t i = 0; i < bullets.size();)
+    {
+        if(!bullets[i].move_attack(enemies))
+            bullets.erase(bullets.begin() + i);
+        else
+            i++;
     }
 
     if(SDL_GetTicks() - last_time >= 1000)
     {
         last_time = SDL_GetTicks();
-        if(round < max_time)
+        if(round < max_time[level])
         {
             for(int i = 0; i < 4; i++)
             {
@@ -100,6 +148,7 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
 
             int origin_x = enemies[i][j]->get_x();
             enemies[i][j]->move(enemies, towers, i);
+            enemies[i][j]->attack(towers, i);
             if(enemies[i][j]->get_x() < 10)
             {
                 success = running = false;

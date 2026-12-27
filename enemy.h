@@ -4,7 +4,7 @@
 #include "tower.h"
 
 enum class EnemyType {
-    null,
+    null = 0,
     Windows,
     Word
 };
@@ -14,6 +14,7 @@ class Enemy
     protected:
         static int num;
         Uint64 last;
+        Uint64 last_attack;
         int max_hp;
         int hp;
         int x;
@@ -24,15 +25,33 @@ class Enemy
         int stage; //0123
     public:
         void reset_num(){num = 0;}
-        Enemy(int max_hp, int d, int s, int w, int x):max_hp(max_hp), damage(d), speed(s), width(w), x(x), stage(0){last = SDL_GetTicks(); hp = max_hp;}
+        Enemy(int max_hp, int d, int s, int w, int x):max_hp(max_hp), damage(d), speed(s), width(w), x(x), stage(0)
+        {
+            last = SDL_GetTicks();
+            last_attack = last;
+            hp = max_hp;
+        }
+        virtual ~Enemy() = default;
         EnemyType get_type(){return type;}
         int get_width(){return width;}
         int get_x(){return x;}
         int get_stage(){return stage;}
         bool damaged(int damage, Enemy* enemies[][800])//return false if hp <= 0
         {
+            hp -= damage;
             if(hp <= 0)
             {
+                for(int i = 0; i < 4; i++)
+                {
+                    for(int j = 0; j < 800; j++)
+                    {
+                        if(enemies[i][j] == this)
+                        {
+                            enemies[i][j] = nullptr;
+                        }
+                    }
+                }
+                delete this;
                 return false;
             }
             else if (((double)hp / (double)max_hp) >= 0.75) stage = 0;
@@ -42,7 +61,12 @@ class Enemy
             return true;
         }
 
-        virtual bool attack(){return false;}
+        virtual bool attack(Tower* towers[][4], int row)
+        {
+            (void)towers;
+            (void)row;
+            return false;
+        }
         void move(Enemy* enemies[][800], Tower* towers[][4], int row)
         {
             Uint64 now = SDL_GetTicks();
@@ -68,4 +92,36 @@ class Windows: public Enemy
         inline static int num = 0;
     public:
         Windows(): Enemy(100, 10, 50, 42, 700){type = EnemyType::Windows;}
+        bool attack(Tower* towers[][4], int row) override
+        {
+            if(row < 0 || row >= 4)
+                return false;
+
+            const Uint64 now = SDL_GetTicks();
+            if(now - last_attack < 1000)
+                return false;
+
+            const int attack_range = 10;
+            int target_column = -1;
+            int nearest_distance = attack_range + 1;
+            for(int column = 0; column < 4; column++)
+            {
+                if(towers[row][column] == nullptr)
+                    continue;
+
+                const int distance = x - towerCellRightEdgeX(column);
+                if(distance >= 0 && distance < nearest_distance)
+                {
+                    nearest_distance = distance;
+                    target_column = column;
+                }
+            }
+
+            if(target_column == -1)
+                return false;
+
+            last_attack = now;
+            towers[row][target_column]->get_damage(25, row, target_column, towers);
+            return true;
+        }
 };

@@ -95,7 +95,7 @@ int main()
             if(quit) Quit();
         }
         std::string error_msg;
-        if(!code.compile(error_msg))
+        if(!code.compile(error_msg, level))
         {
             running = true;
             while (running)

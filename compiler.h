@@ -9,7 +9,10 @@
 
 class Command
 {
+    private:
+        int enable_level;
     public:
+        int get_enable_level(){return enable_level;}
         virtual ~Command() = default;
         virtual bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round){return false;} //return true if success
 };
@@ -27,11 +30,21 @@ class touch: public Command
 
         switch(type)
         {
+            case TowerType::ComputerProgrammingAPlus:
+                delete towers[i][j];
+                towers[i][j] = new ComputerProgrammingAPlus();
+                break;
             case TowerType::Cin:
-                if(tokens < tokensNeeded(TowerType::Cin)) return false;
+                if(tokens < towersTokensNeeded(TowerType::Cin)) return false;
                 delete towers[i][j];
                 towers[i][j] = new CinTower();
-                tokens -= tokensNeeded(TowerType::Cin);
+                tokens -= towersTokensNeeded(TowerType::Cin);
+                break;
+            case TowerType::New:
+                if(tokens < towersTokensNeeded(TowerType::New)) return false;
+                delete towers[i][j];
+                towers[i][j] = new NewTower();
+                tokens -= towersTokensNeeded(TowerType::New);
                 break;
             default:
                 return false;
@@ -72,11 +85,11 @@ class rm: public Command
     }
 };
 
-class waitUntil: public Command
+class waitUntill: public Command
 {
     public:
     int t;
-    waitUntil(int t):t(t){}
+    waitUntill(int t):t(t){}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
         if(round >= t) return true;
@@ -89,6 +102,16 @@ class callSteveJobs: public Command
     public:
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
+        if(tokens < 130) return false;
+    
+        for(int i = 0; i < 4; i++)
+        {
+            for(int j = 0; j < 4; j++)
+            {
+                delete towers[i][j];
+                towers[i][j] = nullptr;
+            }
+        }
         for(int i = 0; i < 4; i++)
         {
             for(int j = 0; j < 800; j++)
@@ -163,7 +186,7 @@ class Code
             }
             commands.clear();
         }
-        bool compile(std::string &error_msg)//return true if success
+        bool compile(std::string &error_msg, int level)//return true if success
         {
             clearCommands();
             for(int command_line = 0; command_line < text.size(); command_line++)
@@ -190,6 +213,12 @@ class Code
                             clearCommands();
                             return false;
                         }
+                        else if(towersEnableLevel(type) > level)
+                        {
+                            error_msg = "Locked tower type on line " + std::to_string(command_line);
+                            clearCommands();
+                            return false;
+                        }                        
                         int i, j;
                         text_tok = std::strtok(nullptr, " ");
                         if(!getIJ(command_line, i, text_tok, error_msg)){ clearCommands(); return false; }
@@ -197,7 +226,7 @@ class Code
                         if(!getIJ(command_line, j, text_tok, error_msg)){ clearCommands(); return false; }
                         commands.push_back(new touch(type, i, j));
                     }
-                    else if(std::strcmp(text_tok, "waitUntil") == 0)
+                    else if(std::strcmp(text_tok, "waitUntill") == 0)
                     {
                         int t;
                         text_tok = std::strtok(nullptr, " ");
@@ -215,7 +244,7 @@ class Code
                             clearCommands();
                             return false;
                         }
-                        commands.push_back(new waitUntil(t));
+                        commands.push_back(new waitUntill(t));
                     }
                     else if(std::strcmp(text_tok, "rm") == 0)
                     {
@@ -250,6 +279,12 @@ class Code
                         return false;
                     }
                     text_tok = std::strtok(nullptr, " ");
+
+                    if(commands[commands.size() - 1]->get_enable_level() > level)
+                    {
+                        error_msg = "Locked command on line " + std::to_string(command_line);
+                        return false;
+                    }
                 }
             }
             return true;
