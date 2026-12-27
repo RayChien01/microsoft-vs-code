@@ -9,9 +9,10 @@
 
 class Command
 {
-    private:
+    protected:
         int enable_level;
     public:
+        Command(int level = 0) : enable_level(level) {}
         int get_enable_level(){return enable_level;}
         virtual ~Command() = default;
         virtual bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round){return false;} //return true if success
@@ -23,7 +24,7 @@ class touch: public Command
     int i;
     int j;
     TowerType type;
-    touch(TowerType ty, int i, int j):type(ty), i(i), j(j){}
+    touch(TowerType ty, int i, int j):Command(0), type(ty), i(i), j(j){}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
         if(i < 0 || i > 3 || j < 0 || j > 3) return false;
@@ -61,7 +62,7 @@ class swap: public Command
     int j1;
     int i2;
     int j2;
-    swap(int i1, int j1, int i2, int j2):i1(i1), j1(j1), i2(i2), j2(j2) {}
+    swap(int i1, int j1, int i2, int j2): Command(1), (i1), j1(j1), i2(i2), j2(j2){}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
         Tower* temp = towers[i1][j1];
@@ -76,7 +77,7 @@ class rm: public Command
     public:
     int i;
     int j;
-    rm(int i, int j):i(i), j(j){}
+    rm(int i, int j):Command(2), i(i), j(j){}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
         delete towers[i][j];
@@ -89,7 +90,7 @@ class waitUntill: public Command
 {
     public:
     int t;
-    waitUntill(int t):t(t){}
+    waitUntill(int t):Command(1), t(t){}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
         if(round >= t) return true;
@@ -100,10 +101,13 @@ class waitUntill: public Command
 class callSteveJobs: public Command
 {
     public:
+        callSteveJobs():Command(2) {}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
         if(tokens < 130) return false;
-    
+        
+        tokens -= 130; 
+
         for(int i = 0; i < 4; i++)
         {
             for(int j = 0; j < 4; j++)

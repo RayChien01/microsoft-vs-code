@@ -4,7 +4,7 @@
 #include <cstdlib>
 
 #include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
+//#include <SDL3_image/SDL_image.h>
 #include "audio.h"
 #include "ticker.h"
 #include "input.h"
@@ -16,6 +16,7 @@
 #include "fight.h"
 #include "compiler.h"
 //compile command g++ -std=c++20 *.cpp -o main -lSDL3
+//or g++ -std=c++20 *.cpp -o main.exe -I SDL3-devel-3.4.20-mingw/SDL3-3.4.20/x86_64-w64-mingw32/include -L SDL3-devel-3.4.20-mingw/SDL3-3.4.20/x86_64-w64-mingw32/lib -lSDL3
 //-lSDL3_image
 bool Init()
 {

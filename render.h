@@ -4,7 +4,7 @@
 #include <cstring>
 #include <vector>
 #include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
+//#include <SDL3_image/SDL_image.h>
 #include "enemy.h"
 #include "tower.h"
 #include "bullet.h"

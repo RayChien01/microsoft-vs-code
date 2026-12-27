@@ -102,6 +102,8 @@ class Windows: public Enemy
                 return false;
 
             const int attack_range = 10;
+            const int enemy_left = x - attack_range;
+            const int enemy_right = x + width + attack_range;
             int target_column = -1;
             int nearest_distance = attack_range + 1;
             for(int column = 0; column < 4; column++)
@@ -109,8 +111,18 @@ class Windows: public Enemy
                 if(towers[row][column] == nullptr)
                     continue;
 
-                const int distance = x - towerCellRightEdgeX(column);
-                if(distance >= 0 && distance < nearest_distance)
+                const int tower_left = column * towerCellWidth;
+                const int tower_right = towerCellRightEdgeX(column);
+                if(tower_right < enemy_left || tower_left > enemy_right)
+                    continue;
+
+                int distance = 0;
+                if(tower_right < x)
+                    distance = x - tower_right;
+                else if(tower_left > x + width)
+                    distance = tower_left - (x + width);
+
+                if(distance < nearest_distance)
                 {
                     nearest_distance = distance;
                     target_column = column;
