@@ -107,7 +107,11 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
                     case EnemyType::Windows:
                         enemies[i][700] = new Windows;
                         for(int j = 1; j < enemies[i][700]->get_width(); j++)enemies[i][700 + j] = enemies[i][700];
+                        break;
                     case EnemyType::Word:
+                        enemies[i][700] = new Word;
+                        for(int j = 1; j < enemies[i][700]->get_width(); j++)enemies[i][700 + j] = enemies[i][700];
+                        break;
                     default:
                         break;
                 }

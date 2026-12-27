@@ -178,6 +178,31 @@ class Render
                             j += enemies[i][j]->get_width() - 1;
                             break;
                         case EnemyType::Word:
+                            {
+                                const int paper_count = 4 - enemies[i][j]->get_stage();
+                                const float paper_x = static_cast<float>(enemies[i][j]->get_x()) + 7.0f;
+                                const float paper_y = rowToY(i) - 18.0f;
+                                constexpr float paper_width = 28.0f;
+                                constexpr float paper_height = 36.0f;
+                                constexpr float paper_offset = 3.0f;
+
+                                for(int page = paper_count - 1; page >= 0; page--)
+                                {
+                                    frect = {
+                                        paper_x - page * paper_offset,
+                                        paper_y + page * paper_offset,
+                                        paper_width,
+                                        paper_height
+                                    };
+                                    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+                                    SDL_RenderFillRect(renderer, &frect);
+                                    SDL_SetRenderDrawColor(renderer, 192, 192, 192, 255);
+                                    SDL_RenderRect(renderer, &frect);
+                                }
+                                SDL_SetRenderDrawColor(renderer, 0, 80, 255, 255);
+                                SDL_RenderDebugText(renderer, paper_x + 10.0f, paper_y + 14.0f, "W");
+                                j += enemies[i][j]->get_width() - 1;
+                            }
                             break;
                         default: break;
                     }

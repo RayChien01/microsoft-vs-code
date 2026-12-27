@@ -137,3 +137,58 @@ class Windows: public Enemy
             return true;
         }
 };
+
+class Word: public Enemy
+{
+    public:
+        Word(): Enemy(100, 10, 100, 42, 700){type = EnemyType::Word;}
+        bool attack(Tower* towers[][4], int row) override
+        {
+            if(row < 0 || row >= 4)
+                return false;
+
+            const Uint64 now = SDL_GetTicks();
+            if(now - last_attack < 1000)
+                return false;
+
+            const int attack_range = 10;
+            const int enemy_left = x - attack_range;
+            const int enemy_right = x + width + attack_range;
+            int target_column = -1;
+            int nearest_distance = attack_range + 1;
+            for(int column = 0; column < 4; column++)
+            {
+                if(towers[row][column] == nullptr)
+                    continue;
+
+                const int tower_left = column * towerCellWidth;
+                const int tower_right = towerCellRightEdgeX(column);
+                if(tower_right < enemy_left || tower_left > enemy_right)
+                    continue;
+
+                int distance = 0;
+                if(tower_right < x)
+                    distance = x - tower_right;
+                else if(tower_left > x + width)
+                    distance = tower_left - (x + width);
+
+                if(distance < nearest_distance)
+                {
+                    nearest_distance = distance;
+                    target_column = column;
+                }
+            }
+
+            if(target_column == -1)
+                return false;
+
+            last_attack = now;
+            delete towers[row][0];
+            for(int column = 0; column < 3; column++)
+            {
+                towers[row][column] = towers[row][column + 1];
+            }
+            towers[row][3] = nullptr;
+            return true;
+        }
+};
