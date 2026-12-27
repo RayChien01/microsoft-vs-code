@@ -86,11 +86,11 @@ class rm: public Command
     }
 };
 
-class waitUntill: public Command
+class waitUntil: public Command
 {
     public:
     int t;
-    waitUntill(int t):Command(1), t(t){}
+    waitUntil(int t):Command(1), t(t){}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
         if(round >= t) return true;
@@ -230,7 +230,7 @@ class Code
                         if(!getIJ(command_line, j, text_tok, error_msg)){ clearCommands(); return false; }
                         commands.push_back(new touch(type, i, j));
                     }
-                    else if(std::strcmp(text_tok, "waitUntill") == 0)
+                    else if(std::strcmp(text_tok, "waitUntil") == 0)
                     {
                         int t;
                         text_tok = std::strtok(nullptr, " ");
@@ -248,7 +248,7 @@ class Code
                             clearCommands();
                             return false;
                         }
-                        commands.push_back(new waitUntill(t));
+                        commands.push_back(new waitUntil(t));
                     }
                     else if(std::strcmp(text_tok, "rm") == 0)
                     {
