@@ -62,7 +62,7 @@ class swap: public Command
     int j1;
     int i2;
     int j2;
-    swap(int i1, int j1, int i2, int j2): Command(1), (i1), j1(j1), i2(i2), j2(j2){}
+    swap(int i1, int j1, int i2, int j2): Command(1), i1(i1), j1(j1), i2(i2), j2(j2){}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
         Tower* temp = towers[i1][j1];
