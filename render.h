@@ -116,6 +116,12 @@ class Render
                 }
             }
 
+            const char* c3 = "ctrl + X: save and compile";
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c3) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 16.0f, c3);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            SDL_RenderPresent(renderer);
 
             SDL_SetRenderScale(renderer, 1.0f, 1.0f);
             SDL_RenderPresent(renderer);

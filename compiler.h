@@ -80,8 +80,12 @@ class rm: public Command
     rm(int i, int j):Command(2), i(i), j(j){}
     bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
     {
-        delete towers[i][j];
-        towers[i][j] = nullptr;
+        if(towers[i][j] != nullptr)
+        {
+            tokens += 10;
+            delete towers[i][j];
+            towers[i][j] = nullptr;
+        }
         return true;
     }
 };

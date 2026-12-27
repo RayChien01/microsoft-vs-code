@@ -45,7 +45,7 @@ inline int max_time[] =
 
 void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, bool &running, bool &success, int level, int &tokens, int &round, Code* code)
 {
-    (EnemySchedule[level][0]);
+    int tokens_to_add = 0;
     static int last_level = -1;
     static Uint64 last_time = SDL_GetTicks();
     static int code_index;
@@ -66,6 +66,7 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
         }
     }
 
+    
     for(int row = 0; row < 4; row++)
     {
         for(int column = 0; column < 4; column++)
@@ -82,6 +83,7 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
             }
         }
     }
+    
 
     for(size_t i = 0; i < bullets.size();)
     {
@@ -109,8 +111,18 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
                     default:
                         break;
                 }
+            }
 
-
+            for(int i = 0; i < 4; i++)
+            {
+                for(int j = 0; j < 4; j++)
+                {
+                    if(towers[i][j] == nullptr) break;
+                    if(towers[i][j]->get_type() == TowerType::New)
+                    {
+                        tokens_to_add += 5;
+                    }
+                }
             }
         }
         else
@@ -166,6 +178,6 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
             j += enemies[i][j]->get_width() - 1;
         }
     }
-
+    tokens += tokens_to_add;
 
 }

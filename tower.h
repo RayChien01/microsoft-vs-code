@@ -132,6 +132,7 @@ class NewTower: public Tower
         NewTower(): Tower(10, 100){type = TowerType::New;}
         bool attack(int row, int column, std::vector<Bullet>& bullets, int& tokens) override
         {
+            /*
             if (row < 0 || row >= 4 || column < 0 || column >= 4)
                 return false;
 
@@ -142,6 +143,7 @@ class NewTower: public Tower
             tokens += 10;
             last_attack = now;
             has_attacked = true;
+            */
             return true;
         }
 };
