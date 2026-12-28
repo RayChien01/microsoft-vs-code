@@ -165,6 +165,21 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
     if(SDL_GetTicks() - last_time >= 1000)
     {
         last_time = SDL_GetTicks();
+
+        for(int i = 0; i < 4; i++)
+        {
+            for(int j = 0; j < 4; j++)
+            {
+                if(towers[i][j] != nullptr)
+                {
+                    if(towers[i][j]->get_type() == TowerType::New)
+                    {
+                        tokens_to_add += 5;
+                    }
+                }
+            }
+        }
+        
         if(round < max_time[level])
         {
             for(int i = 0; i < 4; i++)
@@ -183,20 +198,6 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
                         break;
                     default:
                         break;
-                }
-            }
-
-            for(int i = 0; i < 4; i++)
-            {
-                for(int j = 0; j < 4; j++)
-                {
-                    if(towers[i][j] != nullptr)
-                    {
-                        if(towers[i][j]->get_type() == TowerType::New)
-                        {
-                            tokens_to_add += 5;
-                        }
-                    }
                 }
             }
         }

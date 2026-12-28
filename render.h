@@ -253,6 +253,12 @@ class Render
                             SDL_RenderDebugText(renderer, (towerCellRightEdgeX(j) - static_cast<float>(std::strlen(label)) * 16.0f) / 2.0f, rowToY(i) / 2.0f, label);
                             SDL_SetRenderScale(renderer, 1.0f, 1.0f);
                             break;
+                        case TowerType::Static:
+                            std::strcpy(label, "static");
+                            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+                            SDL_RenderDebugText(renderer, (towerCellRightEdgeX(j) - static_cast<float>(std::strlen(label)) * 16.0f) / 2.0f, rowToY(i) / 2.0f, label);
+                            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+                            break;
                         default:
                             break;
                     }

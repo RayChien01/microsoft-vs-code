@@ -18,7 +18,8 @@ enum class TowerType
     Claude,
     Cin,
     New,
-    Double
+    Double,
+    Static
 };
 
 inline TowerType getTowerType(const char* const c)
@@ -27,6 +28,7 @@ inline TowerType getTowerType(const char* const c)
     else if(std::strcmp(c, "new") == 0) return TowerType::New;
     else if(std::strcmp(c, "double") == 0) return TowerType::Double;
     else if(std::strcmp(c, "claude") == 0) return TowerType::Claude;
+    else if(std::strcmp(c, "static") == 0) return TowerType::Static;
     else return TowerType::null;
 }
 
@@ -42,6 +44,8 @@ inline int towersTokensNeeded(TowerType type)
             return 50;
         case TowerType::Double:
             return 60;
+        case TowerType::Static:
+            return 20;
         default:
             return -1;
     }
@@ -59,6 +63,8 @@ inline int towersEnableLevel(TowerType type)
             return 2;
         case TowerType::Double:
             return 4;
+        case TowerType::Static:
+            return 5;
         default:
             return 1000;
     }
@@ -168,5 +174,19 @@ class NewTower: public Tower
             has_attacked = true;
             */
             return true;
+        }
+};
+
+class StaticTower: public Tower
+{
+    public:
+        StaticTower(): Tower(10, 400){type = TowerType::Static;}
+        bool attack(int row, int column, std::vector<Bullet>& bullets, int& tokens) override
+        {
+            (void)row;
+            (void)column;
+            (void)bullets;
+            (void)tokens;
+            return false;
         }
 };
