@@ -34,7 +34,7 @@ g++ -std=c++20 *.cpp -o main.exe -I SDL3-devel-3.4.20-mingw/SDL3-3.4.20/x86_64-w
 
 - 本遊戲有音樂，但製作簡單，不影響遊戲。
 
-- 考慮到我朋友 Zhenverse 的智商，在 IDE 第一行輸入 touch claude 0 0 即可進入下一關。
+- 考慮到我朋友 Zhenverse 的智商，在程式第一行輸入 `touch claude 0 0` 即可進入下一關，方便測試。
 
 ## 程式語法
 
