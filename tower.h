@@ -41,7 +41,7 @@ inline int towersTokensNeeded(TowerType type)
         case TowerType::New:
             return 50;
         case TowerType::Double:
-            return 150;
+            return 60;
         default:
             return -1;
     }
