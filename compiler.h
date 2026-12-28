@@ -152,6 +152,40 @@ class callSteveJobs: public Command
     }
 };
 
+class getLine: public Command
+{
+    public:
+        int row;
+        getLine(int row):Command(7), row(row) {}
+    bool exe(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, int &tokens, int round)
+    {
+        if(tokens < 100) return false;
+        
+        tokens -= 100; 
+
+        for(int j = 0; j < 4; j++)
+        {
+            delete towers[row][j];
+            towers[row][j] = nullptr;
+        }
+
+        for(int j = 0; j < 800; j++)
+        {
+            if(enemies[row][j] != nullptr)
+            {
+                int width = enemies[row][j]->get_width();
+                delete enemies[row][j];
+                for(int k = 0; k < width && j + k < 800; k++)
+                {
+                    enemies[row][j + k] = nullptr;
+                }
+                j += width - 1;
+            }
+        }
+        return true;
+    }
+};
+
 class Code
 {
     private:
@@ -291,6 +325,14 @@ class Code
                     else if(std::strcmp(text_tok, "callSteveJobs") == 0)
                     {
                         commands.push_back(new callSteveJobs());
+                    }
+                    else if(std::strcmp(text_tok, "getLine") == 0)
+                    {
+                        int i;
+                        text_tok = std::strtok(nullptr, " ");
+                        if(!getIJ(command_line, i, text_tok, error_msg)){ clearCommands(); return false; }
+                        text_tok = std::strtok(nullptr, " ");
+                        commands.push_back(new getLine(i));
                     }
                     else
                     {
