@@ -98,7 +98,7 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
         {
             if(towers[row][column] != nullptr)
             {
-                if(towers[row][column]->get_type() == TowerType::ComputerProgrammingAPlus)
+                if(towers[row][column]->get_type() == TowerType::Claude)
                 {
                     running = false;
                     success = true;

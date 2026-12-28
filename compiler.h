@@ -31,9 +31,9 @@ class touch: public Command
 
         switch(type)
         {
-            case TowerType::ComputerProgrammingAPlus:
+            case TowerType::Claude:
                 delete towers[i][j];
-                towers[i][j] = new ComputerProgrammingAPlus();
+                towers[i][j] = new ClaudeTower();
                 break;
             case TowerType::Cin:
                 if(tokens < towersTokensNeeded(TowerType::Cin)) return false;

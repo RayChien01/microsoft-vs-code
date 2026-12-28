@@ -15,7 +15,7 @@ inline constexpr int towerCellRightEdgeX(int column)
 enum class TowerType
 {
     null = 0,
-    ComputerProgrammingAPlus,
+    Claude,
     Cin,
     New,
     Double
@@ -26,7 +26,7 @@ inline TowerType getTowerType(const char* const c)
     if(std::strcmp(c, "cin") == 0) return TowerType::Cin;
     else if(std::strcmp(c, "new") == 0) return TowerType::New;
     else if(std::strcmp(c, "double") == 0) return TowerType::Double;
-    else if(std::strcmp(c, "computerProgrammingAPlus") == 0) return TowerType::ComputerProgrammingAPlus;
+    else if(std::strcmp(c, "claude") == 0) return TowerType::Claude;
     else return TowerType::null;
 }
 
@@ -34,7 +34,7 @@ inline int towersTokensNeeded(TowerType type)
 {
     switch(type)
     {
-        case TowerType::ComputerProgrammingAPlus:
+        case TowerType::Claude:
             return 0;
         case TowerType::Cin:
             return 30;
@@ -51,7 +51,7 @@ inline int towersEnableLevel(TowerType type)
 {
     switch(type)
     {
-        case TowerType::ComputerProgrammingAPlus:
+        case TowerType::Claude:
             return 0;
         case TowerType::Cin:
             return 0;
@@ -100,10 +100,10 @@ class Tower
 
 };
 
-class ComputerProgrammingAPlus: public Tower
+class ClaudeTower: public Tower
 {
     public:
-        ComputerProgrammingAPlus(): Tower(10, 100){type = TowerType::ComputerProgrammingAPlus;}
+        ClaudeTower(): Tower(10, 100){type = TowerType::Claude;}
 };
 
 class CinTower: public Tower
