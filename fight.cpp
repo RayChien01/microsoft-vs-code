@@ -248,6 +248,58 @@ inline EnemyType EnemySchedule[10][50][4] =
         {EnemyType::Excel, EnemyType::Windows, EnemyType::Word, EnemyType::Excel},
         {EnemyType::Word, EnemyType::Excel, EnemyType::Excel, EnemyType::Windows},
         {EnemyType::Excel, EnemyType::Excel, EnemyType::Excel, EnemyType::Excel}
+    },
+    //level9
+    {
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {EnemyType::Word},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {EnemyType::null, EnemyType::null, EnemyType::Word},
+        {EnemyType::null, EnemyType::Excel},
+        {EnemyType::Word},
+        {},
+        {EnemyType::null, EnemyType::Excel},
+        {},
+        {EnemyType::null, EnemyType::Word},
+        {EnemyType::null, EnemyType::Word},
+        {EnemyType::null, EnemyType::Word, EnemyType::Word, EnemyType::Word},
+        {},
+        {EnemyType::Excel, EnemyType::null, EnemyType::Word, EnemyType::Word},
+        {},
+        {},
+        {EnemyType::null, EnemyType::Excel},
+        {},
+        {EnemyType::null, EnemyType::null, EnemyType::Excel, EnemyType::Word},
+        {},
+        {EnemyType::Word},
+        {},
+        {EnemyType::null, EnemyType::Word, EnemyType::null, EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::null, EnemyType::Word, EnemyType::null, EnemyType::Word},
+        {EnemyType::Word, EnemyType::null, EnemyType::null, EnemyType::Excel},
+        {EnemyType::null, EnemyType::null, EnemyType::null, EnemyType::Excel},
+        {},
+        {EnemyType::null, EnemyType::Word, EnemyType::Word},
+        {EnemyType::Excel, EnemyType::Excel, EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Windows, EnemyType::Excel, EnemyType::Windows, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Excel, EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Word, EnemyType::Excel, EnemyType::Word},
+        {EnemyType::Excel, EnemyType::Excel, EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Windows, EnemyType::Excel, EnemyType::Windows},
+        {EnemyType::Excel, EnemyType::Excel, EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Word, EnemyType::Excel, EnemyType::Word, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Windows, EnemyType::Word, EnemyType::Excel},
+        {EnemyType::Word, EnemyType::Excel, EnemyType::Excel, EnemyType::Windows},
+        {EnemyType::Excel, EnemyType::Excel, EnemyType::Excel, EnemyType::Excel}
     }
 };
 
@@ -261,7 +313,8 @@ inline int max_time[] =
     22,//level 5
     25,//level 6
     33,//level 7
-    50//level 8
+    50,//level 8
+    50//level 9
 };
 
 

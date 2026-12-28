@@ -324,6 +324,44 @@ class Render
             return;
         }
 
+        void level_nine_start()
+        {
+
+            
+            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+            SDL_RenderClear(renderer);
+            const char* c1 = "FINAL BOSS";
+            SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+            SDL_SetRenderScale(renderer, 5.0f, 5.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 5.0f - (float)std::strlen(c1) * 8.0f) / 2.0f, ((float)window_h / 5.0f - 8.0f) / 2.0f, c1);
+
+            std::string error_msg = "Same enemies in level 8. After 30s,";
+            char* cmsg = new char[error_msg.length() + 1];
+            strcpy(cmsg, error_msg.c_str());
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255);
+            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 2.0f - (float)std::strlen(cmsg) * 8.0f) / 2.0f, (float)window_h * 5.0f / 8.0f / 2.0f - 8.0f, cmsg);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            delete[] cmsg;
+
+            error_msg = "Bill Gates randomly stoles up to 5 tokens/s.";
+            cmsg = new char[error_msg.length() + 1];
+            strcpy(cmsg, error_msg.c_str());
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255);
+            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 2.0f - (float)std::strlen(cmsg) * 8.0f) / 2.0f, (float)window_h * 5.0f / 8.0f / 2.0f, cmsg);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            delete[] cmsg;
+
+            const char* c3 = "Press any key to continue...";
+            SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c3) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 16.0f, c3);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            SDL_RenderPresent(renderer);
+            return;
+        }
+
         void compile_error(std::string error_msg)
         {
 
