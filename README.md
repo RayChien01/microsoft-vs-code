@@ -63,9 +63,9 @@
 
    範例：`callSteveJobs`
 
-6. `getLine [row]` — 清除一列（第 2 關解鎖）
+6. `getLine [row]` — 清除一列（第 7 關解鎖）
 
-   和 `callSteveJobs`類似，但是只消除第 `[row]` 列，消耗100 token。
+   和 `callSteveJobs`類似，但是只消除第 `[row]` 列，消耗 100 token。
 
    範例：`getLine 2`
 
