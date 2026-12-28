@@ -174,7 +174,7 @@ class Word: public Enemy
 class Excel: public Enemy
 {
     public:
-        Excel(): Enemy(400, 100, 50, 42, 700){type = EnemyType::Excel;}
+        Excel(): Enemy(400, 500, 50, 42, 700){type = EnemyType::Excel;}
         bool attack(Tower* towers[][4], int row) override
         {
             const Uint64 now = SDL_GetTicks();

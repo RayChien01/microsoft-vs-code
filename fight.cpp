@@ -133,6 +133,69 @@ inline EnemyType EnemySchedule[10][50][4] =
         {},
         {EnemyType::null, EnemyType::Windows, EnemyType::Word},
         {EnemyType::null, EnemyType::Windows, EnemyType::Word}
+    },
+    //level 6
+    {
+        {EnemyType::Windows},
+        {EnemyType::Windows},
+        {EnemyType::Windows},
+        {EnemyType::null, EnemyType::Windows},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {EnemyType::null, EnemyType::null, EnemyType::Word},
+        {},
+        {},
+        {},
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {},
+        {},
+        {EnemyType::null, EnemyType::Windows, EnemyType::Word},
+        {EnemyType::null, EnemyType::Windows, EnemyType::Word}
+    },
+    //level 7
+    {
+        {EnemyType::Windows},
+        {},
+        {},
+        {},
+        {EnemyType::Windows, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Excel},
+        {EnemyType::Excel, EnemyType::Excel, EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word}  
     }
 };
 
@@ -143,7 +206,9 @@ inline int max_time[] =
     19,//level 2
     48,//level 3
     23,//level 4
-    22//level 5
+    22,//level 5
+    25,//level 6
+    33,
 };
 
 
@@ -220,25 +285,44 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
         {
             for(int i = 0; i < 4; i++)
             {
+                Enemy* spawned_enemy = nullptr;
                 switch(EnemySchedule[level][round][i])
                 {
                     case EnemyType::null:
                         break;
                     case EnemyType::Windows:
-                        enemies[i][700] = new Windows;
-                        for(int j = 1; j < enemies[i][700]->get_width(); j++)enemies[i][700 + j] = enemies[i][700];
+                        spawned_enemy = new Windows;
                         break;
                     case EnemyType::Word:
-                        enemies[i][700] = new Word;
-                        for(int j = 1; j < enemies[i][700]->get_width(); j++)enemies[i][700 + j] = enemies[i][700];
+                        spawned_enemy = new Word;
                         break;
                     case EnemyType::Excel:
-                        enemies[i][700] = new Excel;
-                        for(int j = 1; j < enemies[i][700]->get_width(); j++)enemies[i][700 + j] = enemies[i][700];
+                        spawned_enemy = new Excel;
                         break;
                     default:
                         break;
                 }
+
+                if(spawned_enemy == nullptr)
+                    continue;
+
+                const int spawn_x = spawned_enemy->get_x();
+                const int spawn_end = spawn_x + spawned_enemy->get_width();
+                bool spawn_blocked = spawn_x < 0 || spawn_end > 800;
+                for(int x = spawn_x; !spawn_blocked && x < spawn_end; x++)
+                {
+                    if(enemies[i][x] != nullptr)
+                        spawn_blocked = true;
+                }
+
+                if(spawn_blocked)
+                {
+                    delete spawned_enemy;
+                    continue;
+                }
+
+                for(int x = spawn_x; x < spawn_end; x++)
+                    enemies[i][x] = spawned_enemy;
             }
         }
         else
