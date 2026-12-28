@@ -32,6 +32,7 @@ inline EnemyType EnemySchedule[10][50][4] =
     {},
     {},
     {EnemyType::Windows},
+    //level 3
     },
 };
 
@@ -121,10 +122,12 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
             {
                 for(int j = 0; j < 4; j++)
                 {
-                    if(towers[i][j] == nullptr) break;
-                    if(towers[i][j]->get_type() == TowerType::New)
+                    if(towers[i][j] != nullptr)
                     {
-                        tokens_to_add += 5;
+                        if(towers[i][j]->get_type() == TowerType::New)
+                        {
+                            tokens_to_add += 5;
+                        }
                     }
                 }
             }

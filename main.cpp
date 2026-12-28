@@ -141,6 +141,7 @@ int main()
                 if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
                 if(quit) Quit();
             }
+            goto coding;
         }
         else if(success)
         {
