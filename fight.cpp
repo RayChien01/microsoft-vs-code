@@ -1,3 +1,6 @@
+#include <cstdlib>
+#include <ctime>
+
 #include "fight.h"
 #include "enemy.h"
 #include "tower.h"
@@ -326,6 +329,7 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
     static int code_index;
     if(reset || level != last_level)
     {
+        srand(std::time(0));
         last_time = SDL_GetTicks();
         round = 0;
         tokens = 100;
@@ -385,6 +389,14 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
                     }
                 }
             }
+        }
+
+        
+
+        if(level == 9 && round > 30)
+        {
+            tokens -= (rand() % 2) * 5;
+            if(tokens <= 0) tokens = 0;
         }
 
         if(round < max_time[level])

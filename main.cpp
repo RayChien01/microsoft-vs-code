@@ -5,8 +5,7 @@
 
 #include <SDL3/SDL.h>
 //#include <SDL3_image/SDL_image.h>
-#include <cstdlib>
-#include <ctime>
+
 #include "audio.h"
 #include "ticker.h"
 #include "input.h"
@@ -106,11 +105,10 @@ int main()
             {
                 input.press_any_key(running, quit);
                 render.level_nine_start();
-
+                if(SDL_GetTicks() - last < 1500) running = true;
                 ticker.delay();
                 if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
                 if(quit) Quit();
-                if(SDL_GetTicks() - last < 1500) running = true;
             }
         }
         
@@ -157,13 +155,9 @@ int main()
         restartAudio(stream1, audio1Playback);
         restartAudio(stream2, audio2Playback);
 
-        srand(std::time(0));
+
         while (running) {
-            if(level == 9 && round > 30)
-            {
-                tokens -= (rand() % 2) * 5;
-                if(tokens <= 0) tokens = 0;
-            }
+
             input.await_abort(running, quit, abort);
             if(!running) break;
             render.fight(enemies, towers, bullets, tokens, round);
