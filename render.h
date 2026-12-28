@@ -8,6 +8,7 @@
 #include "enemy.h"
 #include "tower.h"
 #include "bullet.h"
+#include "ending_image.h"
 
 
 class Render
@@ -419,5 +420,44 @@ class Render
             SDL_SetRenderScale(renderer, 1.0f, 1.0f);
             SDL_RenderPresent(renderer);
             return;
+        }
+
+        void ending(Uint64 total_ms, int wa_count, int re_count, int ce_count)
+        {
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+            SDL_RenderClear(renderer);
+
+            const float cell = (float)window_w / (float)ending_columns;
+            for(int i = 0; i < ending_rows; i++)
+            {
+                for(int j = 0; j < ending_columns; j++)
+                {
+                    const unsigned char* color = ending_palette[ending_pixels[i][j] - 'a'];
+                    SDL_FRect pixel = {j * cell, i * cell, cell, cell};
+                    SDL_SetRenderDrawColor(renderer, color[0], color[1], color[2], 255);
+                    SDL_RenderFillRect(renderer, &pixel);
+                }
+            }
+
+            const char* c1 = "ALL ACCEPTED";
+            SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+            SDL_SetRenderScale(renderer, 5.0f, 5.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 5.0f - (float)std::strlen(c1) * 8.0f) / 2.0f, 464.0f / 5.0f, c1);
+
+            const int total_seconds = (int)(total_ms / 1000);
+            char c2[96];
+            std::snprintf(c2, sizeof(c2), "TIME %02d:%02d:%02d   WA %d   RE %d   CE %d",
+                total_seconds / 3600, total_seconds / 60 % 60, total_seconds % 60, wa_count, re_count, ce_count);
+            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 2.0f - (float)std::strlen(c2) * 8.0f) / 2.0f, 520.0f / 2.0f, c2);
+
+            const char* c3 = "Press any key to exit...";
+            SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255 * ((SDL_GetTicks() / 1000) % 2));
+            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
+            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c3) * 8.0f) / 2.0f, 555.0f / 3.0f, c3);
+            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+            SDL_RenderPresent(renderer);
         }
 };

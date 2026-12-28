@@ -79,6 +79,9 @@ int main()
     stopAudio(stream1);
     stopAudio(stream2);
 
+    const Uint64 game_start = SDL_GetTicks();
+    int wa_count = 0, re_count = 0, ce_count = 0;
+
     for(int level = 0; level < 10; level++)
     {
 
@@ -127,6 +130,7 @@ int main()
         std::string error_msg;
         if(!code.compile(error_msg, level))
         {
+            ce_count++;
             running = true;
             while (running)
             {
@@ -176,6 +180,7 @@ int main()
         running = true;
         if(abort)
         {
+            re_count++;
             while (running)
             {
                 input.press_any_key(running, quit);
@@ -201,6 +206,7 @@ int main()
         }
         else
         {
+            wa_count++;
             while (running)
             {
                 input.press_any_key(running, quit);
@@ -212,6 +218,18 @@ int main()
             }
             goto coding;
         }
+    }
+
+    const Uint64 total_time = SDL_GetTicks() - game_start;
+    running = true;
+    while (running)
+    {
+        input.press_any_key(running, quit);
+        render.ending(total_time, wa_count, re_count, ce_count);
+
+        ticker.delay();
+        if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
+        if(quit) Quit();
     }
 
     Quit();
