@@ -117,13 +117,17 @@ int main()
         Enemy* enemies[4][800] = {};
         Tower* towers[4][4] = {};
         std::vector<Bullet> bullets;
-        int round;
-        int tokens;
+        int round = 0;
+        int tokens = 100;
+        bool reset = true;
+        success = false;
         abort = false;
         while (running) {
             input.await_abort(running, quit, abort);
+            if(!running) break;
             render.fight(enemies, towers, bullets, tokens, round);
-            fightUpdate(enemies, towers, bullets, running, success, level, tokens, round, &code);
+            fightUpdate(enemies, towers, bullets, running, success, level, tokens, round, &code, reset);
+            reset = false;
             ticker.delay();
             if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
             if(quit) Quit();

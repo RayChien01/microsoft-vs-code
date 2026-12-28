@@ -39,7 +39,21 @@ inline EnemyType EnemySchedule[10][50][4] =
     },
     //level4
     {
-        
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {},
+        {},
+        {EnemyType::null, EnemyType::null, EnemyType::Word},
+        {EnemyType::null, EnemyType::null, EnemyType::Word},
+        {},
+        {},
+        {EnemyType::Word, EnemyType::Word, EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word, EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word, EnemyType::Word, EnemyType::Word},
+        {EnemyType::Word, EnemyType::Word, EnemyType::Word, EnemyType::Word},
+        {EnemyType::Windows},
+        {EnemyType::Windows},
+        {EnemyType::Windows},
     }
 };
 
@@ -49,21 +63,22 @@ inline int max_time[] =
     4,//level 1
     19,//level 2
     0,//level3
-
+    20//level4
 };
 
 
-void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, bool &running, bool &success, int level, int &tokens, int &round, Code* code)
+void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> &bullets, bool &running, bool &success, int level, int &tokens, int &round, Code* code, bool reset)
 {
     int tokens_to_add = 0;
     static int last_level = -1;
     static Uint64 last_time = SDL_GetTicks();
     static int code_index;
-    if(level != last_level)
+    if(reset || level != last_level)
     {
         last_time = SDL_GetTicks();
         round = 0;
         tokens = 100;
+        success = false;
         last_level = level;
         code_index = 0;
     }
