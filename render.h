@@ -233,7 +233,7 @@ class Render
                     const std::string label = getTowerText(towers[i][j]->get_type());
                     if(label.empty()) continue;
 
-                    SDL_SetRenderDrawColor(renderer, 255 - towers[i][j]->get_hp_ratio() * 255, towers[i][j]->get_hp_ratio() * 255, 0, 255);
+                    SDL_SetRenderDrawColor(renderer, 255.0 - towers[i][j]->get_hp_ratio() * 255.0, towers[i][j]->get_hp_ratio() * 255.0, 0, 255);
                     SDL_SetRenderScale(renderer, 2.0f, 2.0f);
                     SDL_RenderDebugText(
                         renderer,

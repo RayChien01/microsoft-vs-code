@@ -101,7 +101,27 @@ inline EnemyType EnemySchedule[10][50][4] =
     },
     //level5
     {
-        {EnemyType::Word, EnemyType::Word, EnemyType::Word},
+        {EnemyType::Windows},
+        {EnemyType::Windows},
+        {EnemyType::Windows},
+        {EnemyType::Windows},
+        {EnemyType::Windows},
+        {EnemyType::Windows},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {EnemyType::Windows, EnemyType::Word},
+        {},
+        {},
+        {EnemyType::null, EnemyType::Windows, EnemyType::Word},
+        {EnemyType::null, EnemyType::Windows, EnemyType::Word}
     }
 };
 
@@ -110,8 +130,9 @@ inline int max_time[] =
     4,//level 0
     4,//level 1
     19,//level 2
-    38,//level3
-    23//level4
+    38,//level 3
+    23,//level 4
+    22//level 5
 };
 
 
