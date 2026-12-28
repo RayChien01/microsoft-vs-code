@@ -34,8 +34,41 @@ inline EnemyType EnemySchedule[10][50][4] =
     {EnemyType::Windows},
     },
     //level 3
-    {
-
+    {{EnemyType::null, EnemyType::Windows, EnemyType::null, EnemyType::null},
+    {},
+    {},
+    {},
+    {EnemyType::null, EnemyType::null, EnemyType::Windows, EnemyType::null},
+    {},
+    {},
+    {},
+    {EnemyType::Windows, EnemyType::null, EnemyType::null, EnemyType::null},
+    {},
+    {},
+    {},
+    {EnemyType::null, EnemyType::null, EnemyType::null, EnemyType::Windows},
+    {},
+    {},
+    {},
+    {EnemyType::Windows, EnemyType::null, EnemyType::null, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::null, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::null, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::null, EnemyType::null, EnemyType::Windows},
+    {},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::null, EnemyType::null, EnemyType::Windows, EnemyType::null},
+    {EnemyType::null, EnemyType::null, EnemyType::Windows, EnemyType::null},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::null, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::null, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::Windows, EnemyType::null, EnemyType::null, EnemyType::Windows},
+    {},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
+    {EnemyType::null, EnemyType::Windows, EnemyType::null, EnemyType::null},
+    {EnemyType::null, EnemyType::null, EnemyType::Windows, EnemyType::null},
+    {EnemyType::Windows, EnemyType::Windows, EnemyType::Windows, EnemyType::Windows},
     },
     //level4
     {
@@ -73,7 +106,7 @@ inline int max_time[] =
     4,//level 0
     4,//level 1
     19,//level 2
-    0,//level3
+    38,//level3
     23//level4
 };
 
