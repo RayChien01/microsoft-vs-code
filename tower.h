@@ -41,6 +41,7 @@ inline int towersTokensNeeded(TowerType type)
         case TowerType::New:
             return 50;
         case TowerType::Double:
+            return 150;
         default:
             return -1;
     }
@@ -57,6 +58,7 @@ inline int towersEnableLevel(TowerType type)
         case TowerType::New:
             return 2;
         case TowerType::Double:
+            return 4;
         default:
             return 1000;
     }
@@ -116,6 +118,27 @@ class CinTower: public Tower
 
             const Uint64 now = SDL_GetTicks();
             if (has_attacked && now - last_attack < 2000)
+                return false;
+
+            bullets.emplace_back(RightArrow(row, towerCellRightEdgeX(column)));
+            last_attack = now;
+            has_attacked = true;
+            return true;
+        }
+};
+
+class DoubleTower: public Tower
+{
+    public:
+        DoubleTower(): Tower(10, 100){type = TowerType::Double;}
+        bool attack(int row, int column, std::vector<Bullet>& bullets, int& tokens) override
+        {
+            (void)tokens;
+            if (row < 0 || row >= 4 || column < 0 || column >= 4)
+                return false;
+
+            const Uint64 now = SDL_GetTicks();
+            if (has_attacked && now - last_attack < 1000)
                 return false;
 
             bullets.emplace_back(RightArrow(row, towerCellRightEdgeX(column)));

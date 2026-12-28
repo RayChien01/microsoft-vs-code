@@ -32,15 +32,24 @@ inline EnemyType EnemySchedule[10][50][4] =
     {},
     {},
     {EnemyType::Windows},
-    //level 3
     },
+    //level 3
+    {
+
+    },
+    //level4
+    {
+        
+    }
 };
 
 inline int max_time[] = 
 {
     4,//level 0
     4,//level 1
-    19//level 2
+    19,//level 2
+    0,//level3
+
 };
 
 

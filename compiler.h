@@ -47,6 +47,12 @@ class touch: public Command
                 towers[i][j] = new NewTower();
                 tokens -= towersTokensNeeded(TowerType::New);
                 break;
+            case TowerType::Double:
+                if(tokens < towersTokensNeeded(TowerType::Double)) return false;
+                delete towers[i][j];
+                towers[i][j] = new DoubleTower();
+                tokens -= towersTokensNeeded(TowerType::Double);
+                break;
             default:
                 return false;
         }
