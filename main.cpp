@@ -40,8 +40,16 @@ int main()
     spec1.format = SDL_AUDIO_F32;
     spec1.channels = 1;
     spec1.freq = 9000;
-    SDL_AudioStream *stream1 = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec1, Audio1, NULL);
-    //SDL_ResumeAudioStreamDevice(stream1);
+    AudioPlaybackState audio1Playback;
+    SDL_AudioStream *stream1 = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec1, Audio1, &audio1Playback);
+    restartAudio(stream1, audio1Playback);
+    SDL_AudioSpec spec2;
+    spec2.format = SDL_AUDIO_F32;
+    spec2.channels = 1;
+    spec2.freq = 9000;
+    AudioPlaybackState audio2Playback;
+    SDL_AudioStream *stream2 = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec1, Audio2, &audio2Playback);
+    restartAudio(stream2, audio2Playback);
 
 
     Render render(window);
@@ -65,6 +73,9 @@ int main()
         if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
         if(quit) Quit();
     }
+
+    stopAudio(stream1);
+    stopAudio(stream2);
 
     for(int level = 0; level < 10; level++)
     {
@@ -122,6 +133,10 @@ int main()
         bool reset = true;
         success = false;
         abort = false;
+
+        restartAudio(stream1, audio1Playback);
+        restartAudio(stream2, audio2Playback);
+
         while (running) {
             input.await_abort(running, quit, abort);
             if(!running) break;
@@ -132,6 +147,9 @@ int main()
             if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
             if(quit) Quit();
         }
+
+        stopAudio(stream1);
+        stopAudio(stream2);
 
         running = true;
         if(abort)
