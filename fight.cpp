@@ -221,6 +221,10 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
                         enemies[i][700] = new Word;
                         for(int j = 1; j < enemies[i][700]->get_width(); j++)enemies[i][700 + j] = enemies[i][700];
                         break;
+                    case EnemyType::Excel:
+                        enemies[i][700] = new Excel;
+                        for(int j = 1; j < enemies[i][700]->get_width(); j++)enemies[i][700 + j] = enemies[i][700];
+                        break;
                     default:
                         break;
                 }

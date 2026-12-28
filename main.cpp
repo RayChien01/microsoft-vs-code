@@ -90,7 +90,7 @@ int main()
         running = true;
         while (running) {
             input.type(running, quit, code.text, x, y, line);
-            render.ide(code.text, x, y, line);
+            render.ide(code.text, x, y, line, level);
             ticker.delay();
             if(fps_detector.get_fps(fps)) std::cout << "fps = " << fps << '\n';
             if(quit) Quit();

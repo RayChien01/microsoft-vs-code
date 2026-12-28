@@ -6,7 +6,8 @@
 enum class EnemyType {
     null = 0,
     Windows,
-    Word
+    Word,
+    Excel
 };
 
 class Enemy
@@ -23,6 +24,42 @@ class Enemy
         int speed; // per second when x1
         int width;
         int stage; //0123
+
+        int findTargetTower(Tower* towers[][4], int row, int attack_range) const
+        {
+            if(row < 0 || row >= 4)
+                return -1;
+
+            const int enemy_left = x - attack_range;
+            const int enemy_right = x + width + attack_range;
+            int target_column = -1;
+            int nearest_distance = attack_range + 1;
+            for(int column = 0; column < 4; column++)
+            {
+                if(towers[row][column] == nullptr)
+                    continue;
+
+                const int tower_left = column * towerCellWidth;
+                const int tower_right = towerCellRightEdgeX(column);
+                if(tower_right < enemy_left || tower_left > enemy_right)
+                    continue;
+
+                int distance = 0;
+                if(tower_right < x)
+                    distance = x - tower_right;
+                else if(tower_left > x + width)
+                    distance = tower_left - (x + width);
+
+                if(distance < nearest_distance)
+                {
+                    nearest_distance = distance;
+                    target_column = column;
+                }
+            }
+
+            return target_column;
+        }
+
     public:
         void reset_num(){num = 0;}
         Enemy(int max_hp, int d, int s, int w, int x):max_hp(max_hp), damage(d), speed(s), width(w), x(x), stage(0)
@@ -91,49 +128,20 @@ class Windows: public Enemy
     protected:
         inline static int num = 0;
     public:
-        Windows(): Enemy(100, 10, 50, 42, 700){type = EnemyType::Windows;}
+        Windows(): Enemy(100, 25, 50, 42, 700){type = EnemyType::Windows;}
         bool attack(Tower* towers[][4], int row) override
         {
-            if(row < 0 || row >= 4)
-                return false;
-
             const Uint64 now = SDL_GetTicks();
             if(now - last_attack < 1000)
                 return false;
 
             const int attack_range = 10;
-            const int enemy_left = x - attack_range;
-            const int enemy_right = x + width + attack_range;
-            int target_column = -1;
-            int nearest_distance = attack_range + 1;
-            for(int column = 0; column < 4; column++)
-            {
-                if(towers[row][column] == nullptr)
-                    continue;
-
-                const int tower_left = column * towerCellWidth;
-                const int tower_right = towerCellRightEdgeX(column);
-                if(tower_right < enemy_left || tower_left > enemy_right)
-                    continue;
-
-                int distance = 0;
-                if(tower_right < x)
-                    distance = x - tower_right;
-                else if(tower_left > x + width)
-                    distance = tower_left - (x + width);
-
-                if(distance < nearest_distance)
-                {
-                    nearest_distance = distance;
-                    target_column = column;
-                }
-            }
-
+            const int target_column = findTargetTower(towers, row, attack_range);
             if(target_column == -1)
                 return false;
 
             last_attack = now;
-            towers[row][target_column]->get_damage(25, row, target_column, towers);
+            towers[row][target_column]->get_damage(damage, row, target_column, towers);
             return true;
         }
 };
@@ -144,41 +152,11 @@ class Word: public Enemy
         Word(): Enemy(100, 10, 100, 42, 700){type = EnemyType::Word;}
         bool attack(Tower* towers[][4], int row) override
         {
-            if(row < 0 || row >= 4)
-                return false;
-
             const Uint64 now = SDL_GetTicks();
             if(now - last_attack < 1000)
                 return false;
 
-            const int attack_range = 10;
-            const int enemy_left = x - attack_range;
-            const int enemy_right = x + width + attack_range;
-            int target_column = -1;
-            int nearest_distance = attack_range + 1;
-            for(int column = 0; column < 4; column++)
-            {
-                if(towers[row][column] == nullptr)
-                    continue;
-
-                const int tower_left = column * towerCellWidth;
-                const int tower_right = towerCellRightEdgeX(column);
-                if(tower_right < enemy_left || tower_left > enemy_right)
-                    continue;
-
-                int distance = 0;
-                if(tower_right < x)
-                    distance = x - tower_right;
-                else if(tower_left > x + width)
-                    distance = tower_left - (x + width);
-
-                if(distance < nearest_distance)
-                {
-                    nearest_distance = distance;
-                    target_column = column;
-                }
-            }
-
+            const int target_column = findTargetTower(towers, row, 10);
             if(target_column == -1)
                 return false;
 
@@ -189,6 +167,26 @@ class Word: public Enemy
                 towers[row][column] = towers[row][column + 1];
             }
             towers[row][3] = nullptr;
+            return true;
+        }
+};
+
+class Excel: public Enemy
+{
+    public:
+        Excel(): Enemy(400, 100, 50, 42, 700){type = EnemyType::Excel;}
+        bool attack(Tower* towers[][4], int row) override
+        {
+            const Uint64 now = SDL_GetTicks();
+            if(now - last_attack < 1000)
+                return false;
+
+            const int target_column = findTargetTower(towers, row, 10);
+            if(target_column == -1)
+                return false;
+
+            last_attack = now;
+            towers[row][target_column]->get_damage(damage, row, target_column, towers);
             return true;
         }
 };

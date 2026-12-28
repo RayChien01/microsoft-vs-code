@@ -85,7 +85,7 @@ class Render
             SDL_RenderPresent(renderer);
             return;
         }
-        void ide(const std::vector<std::string>& code, int x, int y, int &line)
+        void ide(const std::vector<std::string>& code, int x, int y, int &line, int level)
         {
             static const int max_line = 25;
             SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
@@ -116,10 +116,15 @@ class Render
                 }
             }
 
-            const char* c3 = "ctrl + X: save and compile";
+            std::string msg = "Level " + std::to_string(level) + ". ctrl + X: save and compile";
+            char* c3 = new char[msg.length() + 1];
+            strcpy(c3, msg.c_str());
             SDL_SetRenderDrawColor(renderer, 255 , 255, 255, 255);
-            SDL_SetRenderScale(renderer, 3.0f, 3.0f);
-            SDL_RenderDebugText(renderer, ((float)window_w / 3.0f - (float)std::strlen(c3) * 8.0f) / 2.0f, (float)window_h * 3.0f / 4.0f / 3.0f + 24.0f, c3);
+            constexpr float prompt_scale = 2.0f;
+            const float prompt_x = ((float)window_w / prompt_scale - (float)std::strlen(c3) * 8.0f) / 2.0f;
+            const float prompt_y = ((float)window_h * 3.0f / 4.0f + 72.0f) / prompt_scale;
+            SDL_SetRenderScale(renderer, prompt_scale, prompt_scale);
+            SDL_RenderDebugText(renderer, prompt_x, prompt_y, c3);
             SDL_SetRenderScale(renderer, 1.0f, 1.0f);
 
             SDL_SetRenderScale(renderer, 1.0f, 1.0f);
@@ -201,6 +206,25 @@ class Render
                                 }
                                 SDL_SetRenderDrawColor(renderer, 0, 80, 255, 255);
                                 SDL_RenderDebugText(renderer, paper_x + 10.0f, paper_y + 14.0f, "W");
+                                j += enemies[i][j]->get_width() - 1;
+                            }
+                            break;
+                        case EnemyType::Excel:
+                            {
+                                const float excel_x = static_cast<float>(enemies[i][j]->get_x()) + 1.0f;
+                                const float excel_y = rowToY(i) - 20.0f;
+                                for(int cell_row = enemies[i][j]->get_stage(); cell_row < 4; cell_row++)
+                                {
+                                    frect = {excel_x, excel_y + cell_row * 10.0f, 40.0f, 10.0f};
+                                    SDL_SetRenderDrawColor(renderer, 0, 105, 55, 255);
+                                    SDL_RenderFillRect(renderer, &frect);
+                                    SDL_SetRenderDrawColor(renderer, 0, 70, 38, 255);
+                                    SDL_RenderRect(renderer, &frect);
+                                }
+                                SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+                                SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+                                SDL_RenderDebugText(renderer, (excel_x + 12.0f) / 2.0f, (excel_y + 12.0f) / 2.0f, "E");
+                                SDL_SetRenderScale(renderer, 1.0f, 1.0f);
                                 j += enemies[i][j]->get_width() - 1;
                             }
                             break;
