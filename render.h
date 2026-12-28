@@ -440,7 +440,7 @@ class Render
                 }
             }
 
-            const char* c1 = "ALL ACCEPTED";
+            const char* c1 = "Linus: GOOD JOB!";
             SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
             SDL_SetRenderScale(renderer, 5.0f, 5.0f);
             SDL_RenderDebugText(renderer, ((float)window_w / 5.0f - (float)std::strlen(c1) * 8.0f) / 2.0f, 464.0f / 5.0f, c1);
