@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include <cstring>
 #include <vector>
 #include <SDL3/SDL.h>
@@ -30,6 +31,25 @@ inline TowerType getTowerType(const char* const c)
     else if(std::strcmp(c, "claude") == 0) return TowerType::Claude;
     else if(std::strcmp(c, "static") == 0) return TowerType::Static;
     else return TowerType::null;
+}
+
+inline std::string getTowerText(TowerType type)
+{
+    switch(type)
+    {
+        case TowerType::Claude:
+            return "claude";
+        case TowerType::Cin:
+            return "cin";
+        case TowerType::New:
+            return "new";
+        case TowerType::Double:
+            return "double";
+        case TowerType::Static:
+            return "static";
+        default:
+            return "";
+    }
 }
 
 inline int towersTokensNeeded(TowerType type)

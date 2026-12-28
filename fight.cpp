@@ -98,6 +98,10 @@ inline EnemyType EnemySchedule[10][50][4] =
         {EnemyType::Word, EnemyType::Word, EnemyType::Word},
         {EnemyType::Word, EnemyType::Word, EnemyType::Word},
         {EnemyType::Word, EnemyType::Word, EnemyType::Word},
+    },
+    //level5
+    {
+        {EnemyType::Word, EnemyType::Word, EnemyType::Word},
     }
 };
 
@@ -179,7 +183,7 @@ void fightUpdate(Enemy* enemies[][800], Tower* towers[][4], std::vector<Bullet> 
                 }
             }
         }
-        
+
         if(round < max_time[level])
         {
             for(int i = 0; i < 4; i++)

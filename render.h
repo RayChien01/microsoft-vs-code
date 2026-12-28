@@ -230,38 +230,17 @@ class Render
                 {
                     if(towers[i][j] == nullptr) continue;
 
-                    char label[20];
-                    SDL_SetRenderDrawColor(renderer, 255 - towers[i][j]->get_hp_ratio() * 255, towers[i][j]->get_hp_ratio() * 255, 0, 255);
-                    switch (towers[i][j]->get_type())
-                    {
+                    const std::string label = getTowerText(towers[i][j]->get_type());
+                    if(label.empty()) continue;
 
-                        case TowerType::Cin:
-                            std::strcpy(label, "cin");
-                            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
-                            SDL_RenderDebugText(renderer, (towerCellRightEdgeX(j) - static_cast<float>(std::strlen(label)) * 16.0f) / 2.0f, rowToY(i) / 2.0f, label);
-                            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
-                            break;
-                        case TowerType::New:
-                            std::strcpy(label, "new");
-                            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
-                            SDL_RenderDebugText(renderer, (towerCellRightEdgeX(j) - static_cast<float>(std::strlen(label)) * 16.0f) / 2.0f, rowToY(i) / 2.0f, label);
-                            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
-                            break;
-                        case TowerType::Double:
-                            std::strcpy(label, "double");
-                            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
-                            SDL_RenderDebugText(renderer, (towerCellRightEdgeX(j) - static_cast<float>(std::strlen(label)) * 16.0f) / 2.0f, rowToY(i) / 2.0f, label);
-                            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
-                            break;
-                        case TowerType::Static:
-                            std::strcpy(label, "static");
-                            SDL_SetRenderScale(renderer, 2.0f, 2.0f);
-                            SDL_RenderDebugText(renderer, (towerCellRightEdgeX(j) - static_cast<float>(std::strlen(label)) * 16.0f) / 2.0f, rowToY(i) / 2.0f, label);
-                            SDL_SetRenderScale(renderer, 1.0f, 1.0f);
-                            break;
-                        default:
-                            break;
-                    }
+                    SDL_SetRenderDrawColor(renderer, 255 - towers[i][j]->get_hp_ratio() * 255, towers[i][j]->get_hp_ratio() * 255, 0, 255);
+                    SDL_SetRenderScale(renderer, 2.0f, 2.0f);
+                    SDL_RenderDebugText(
+                        renderer,
+                        (towerCellRightEdgeX(j) - static_cast<float>(label.length()) * 16.0f) / 2.0f,
+                        rowToY(i) / 2.0f,
+                        label.c_str());
+                    SDL_SetRenderScale(renderer, 1.0f, 1.0f);
                 }
             }
 
