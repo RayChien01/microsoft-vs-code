@@ -109,3 +109,10 @@ g++ -std=c++20 *.cpp -o main.exe -I SDL3-devel-3.4.20-mingw/SDL3-3.4.20/x86_64-w
 | `Word` | 速度是 `Windows`的兩倍。因為`Word` 以擾亂排版聞名，接觸代碼時將整列代碼左移一格，原本最左邊的會掉到 Backroom!|
 | `Excel` | `Excel` 非常卓越，血量是 `Windows` 的四倍，攻擊力則是二十倍！ |
 
+## 授權
+
+本專案原始碼公開，**僅限非商業使用**，採用 [PolyForm Noncommercial License 1.0.0](LICENSE.md)。由於禁止商業用途，本專案不屬於 OSI 定義的「開源軟體」。以上為摘要，實際條款以 `LICENSE.md` 為準。
+
+Required Notice: Copyright 2026 RayChien01 (https://github.com/RayChien01), Zhenverse (https://github.com/zhenverse), ronald96419 (https://github.com/ronald96419)
+
+`SDL3-devel-3.4.20-mingw/` 為第三方函式庫，不適用上述授權，仍依其原有條款；SDL3 採 zlib 授權，見 [LICENSE.txt](SDL3-devel-3.4.20-mingw/SDL3-3.4.20/LICENSE.txt)。
