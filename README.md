@@ -1,6 +1,10 @@
 # 微軟大戰代碼
 
-- 製作者： B15901005 簡睿均
+- 製作者： 簡睿均、陳冠宇、黃昱叡
+
+- 本遊戲尚在開發中，若要遊玩，可到本 Repo 的 Branch [github.com](https://github.com/RayChien01/microsoft-vs-code/tree/computer-programming-final-project-archive-1230) 下載舊版。
+
+- 本遊戲與任何其他機構及人物無關。若有巧合，純屬雷同。
 
 ## 緣起
 
@@ -13,9 +17,7 @@
 
 ## 致謝
 
-- 本遊戲之程式設計參考謝宏昀教授「計算機程式」上課內容。
-
-- 感謝陳冠宇 (Zhenverse)、黃昱叡協助發想、測試及設計關卡。
+- 本遊戲音效來自 Shostakovich: Waltz No. 2。
 
 ## 編譯方式
 
